@@ -1,0 +1,23 @@
+{
+  "name": "@orbit-ds/tokens",
+  "version": "0.1.0",
+  "description": "Orbit design tokens: one JSON source, generated CSS custom properties (--orbit-*) and TypeScript accessors.",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/tokens.css",
+    "./tokens.json": "./tokens.json"
+  },
+  "files": ["tokens.json", "src"],
+  "scripts": {
+    "build": "node scripts/build-tokens.mjs",
+    "check": "node scripts/build-tokens.mjs --check",
+    "extract": "node scripts/extract-from-figma-export.mjs",
+    "apply": "node scripts/apply-figma-values.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

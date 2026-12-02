@@ -1,0 +1,8 @@
+# Keep LF line endings on every platform. Generated token files (tokens.css / tokens.ts)
+# are compared byte-for-byte by `pnpm tokens:check`, so line endings must never be converted.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff binary
+*.woff2 binary

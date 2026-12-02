@@ -1,0 +1,190 @@
+/*
+ * Orbit Button — every visual value comes from an --orbit-* token (tokens/tokens.json).
+ * Private custom properties (--_btn-*) only route tokens to properties; they hold no design values.
+ * Figma: Button component set 92:1340. States Hover / Active map to :hover / :active.
+ * Figma has no border on any Button variant, so none is drawn.
+ */
+
+.orbit-button {
+  /* Size (Figma "Size", default Normal) */
+  --_btn-height: var(--orbit-button-normal-height);
+  --_btn-padding: var(--orbit-button-normal-padding);
+  --_btn-label-spacer: var(--orbit-button-normal-label-spacer);
+  --_btn-gap: var(--orbit-button-normal-gap);
+  --_btn-radius: var(--orbit-button-normal-radius);
+  --_btn-font-size: var(--orbit-button-normal-font-size);
+  --_btn-line-height: var(--orbit-button-normal-line-height);
+  --_btn-font-weight: var(--orbit-button-normal-font-weight);
+  --_btn-icon-size: var(--orbit-button-normal-icon-size);
+  --_btn-icon-spacing: var(--orbit-button-normal-icon-spacing);
+  --_btn-icon-only-width: var(--orbit-button-normal-icon-only-width);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  min-height: var(--_btn-height);
+  padding: var(--_btn-padding);
+  gap: var(--_btn-gap);
+  border: 0;
+  border-radius: var(--_btn-radius);
+  background-color: var(--_btn-background);
+  color: var(--_btn-foreground);
+  font-family: var(--orbit-button-font-family), var(--orbit-font-family-fallback);
+  font-weight: var(--_btn-font-weight);
+  font-size: var(--_btn-font-size);
+  line-height: var(--_btn-line-height);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.orbit-button--small {
+  --_btn-height: var(--orbit-button-small-height);
+  --_btn-padding: var(--orbit-button-small-padding);
+  --_btn-label-spacer: var(--orbit-button-small-label-spacer);
+  --_btn-gap: var(--orbit-button-small-gap);
+  --_btn-radius: var(--orbit-button-small-radius);
+  --_btn-font-size: var(--orbit-button-small-font-size);
+  --_btn-line-height: var(--orbit-button-small-line-height);
+  --_btn-font-weight: var(--orbit-button-small-font-weight);
+  --_btn-icon-size: var(--orbit-button-small-icon-size);
+  --_btn-icon-spacing: var(--orbit-button-small-icon-spacing);
+  --_btn-icon-only-width: var(--orbit-button-small-icon-only-width);
+}
+
+.orbit-button--large {
+  --_btn-height: var(--orbit-button-large-height);
+  --_btn-padding: var(--orbit-button-large-padding);
+  --_btn-label-spacer: var(--orbit-button-large-label-spacer);
+  --_btn-gap: var(--orbit-button-large-gap);
+  --_btn-radius: var(--orbit-button-large-radius);
+  --_btn-font-size: var(--orbit-button-large-font-size);
+  --_btn-line-height: var(--orbit-button-large-line-height);
+  --_btn-font-weight: var(--orbit-button-large-font-weight);
+  --_btn-icon-size: var(--orbit-button-large-icon-size);
+  --_btn-icon-spacing: 0; /* Figma Large has no icon wrapper (token is "not-found") */
+  --_btn-icon-only-width: var(--orbit-button-large-icon-only-width);
+}
+
+/* Figma "Start spacing" / "End spacing" rectangles on both sides of the label */
+.orbit-button__label {
+  padding-inline: var(--_btn-label-spacer);
+}
+
+/* Figma IconOnly=True: square button */
+.orbit-button--icon-only {
+  width: var(--_btn-icon-only-width);
+}
+
+.orbit-button__icon {
+  display: inline-flex;
+  flex: none;
+  width: var(--_btn-icon-size);
+  height: var(--_btn-icon-size);
+}
+
+/* Figma "IconLeft Wrapper" / "IconRight Wrapper": padding on the label side of the icon.
+   Together with the label spacer this gives 8px between icon and label in every size. */
+.orbit-button__icon--start {
+  padding-inline-end: var(--_btn-icon-spacing);
+}
+.orbit-button__icon--end {
+  padding-inline-start: var(--_btn-icon-spacing);
+}
+
+.orbit-button__icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---- Types (Figma "Type") × States (None / Hover / Active) ---- */
+.orbit-button--primary {
+  --_btn-background: var(--orbit-button-primary-background);
+  --_btn-foreground: var(--orbit-button-primary-foreground);
+}
+.orbit-button--primary:hover:not(:disabled) {
+  --_btn-background: var(--orbit-button-primary-background-hover);
+  --_btn-foreground: var(--orbit-button-primary-foreground-hover);
+}
+.orbit-button--primary:active:not(:disabled) {
+  --_btn-background: var(--orbit-button-primary-background-active);
+  --_btn-foreground: var(--orbit-button-primary-foreground-active);
+}
+
+.orbit-button--primary-subtle {
+  --_btn-background: var(--orbit-button-primary-subtle-background);
+  --_btn-foreground: var(--orbit-button-primary-subtle-foreground);
+}
+.orbit-button--primary-subtle:hover:not(:disabled) {
+  --_btn-background: var(--orbit-button-primary-subtle-background-hover);
+  --_btn-foreground: var(--orbit-button-primary-subtle-foreground-hover);
+}
+.orbit-button--primary-subtle:active:not(:disabled) {
+  --_btn-background: var(--orbit-button-primary-subtle-background-active);
+  --_btn-foreground: var(--orbit-button-primary-subtle-foreground-active);
+}
+
+.orbit-button--secondary {
+  --_btn-background: var(--orbit-button-secondary-background);
+  --_btn-foreground: var(--orbit-button-secondary-foreground);
+}
+.orbit-button--secondary:hover:not(:disabled) {
+  --_btn-background: var(--orbit-button-secondary-background-hover);
+  --_btn-foreground: var(--orbit-button-secondary-foreground-hover);
+}
+.orbit-button--secondary:active:not(:disabled) {
+  --_btn-background: var(--orbit-button-secondary-background-active);
+  --_btn-foreground: var(--orbit-button-secondary-foreground-active);
+}
+
+.orbit-button--critical {
+  --_btn-background: var(--orbit-button-critical-background);
+  --_btn-foreground: var(--orbit-button-critical-foreground);
+}
+.orbit-button--critical:hover:not(:disabled) {
+  --_btn-background: var(--orbit-button-critical-background-hover);
+  --_btn-foreground: var(--orbit-button-critical-foreground-hover);
+}
+.orbit-button--critical:active:not(:disabled) {
+  --_btn-background: var(--orbit-button-critical-background-active);
+  --_btn-foreground: var(--orbit-button-critical-foreground-active);
+}
+
+.orbit-button--critical-subtle {
+  --_btn-background: var(--orbit-button-critical-subtle-background);
+  --_btn-foreground: var(--orbit-button-critical-subtle-foreground);
+}
+.orbit-button--critical-subtle:hover:not(:disabled) {
+  --_btn-background: var(--orbit-button-critical-subtle-background-hover);
+  --_btn-foreground: var(--orbit-button-critical-subtle-foreground-hover);
+}
+.orbit-button--critical-subtle:active:not(:disabled) {
+  --_btn-background: var(--orbit-button-critical-subtle-background-active);
+  --_btn-foreground: var(--orbit-button-critical-subtle-foreground-active);
+}
+
+.orbit-button--white {
+  --_btn-background: var(--orbit-button-white-background);
+  --_btn-foreground: var(--orbit-button-white-foreground);
+}
+.orbit-button--white:hover:not(:disabled) {
+  --_btn-background: var(--orbit-button-white-background-hover);
+  --_btn-foreground: var(--orbit-button-white-foreground-hover);
+}
+.orbit-button--white:active:not(:disabled) {
+  --_btn-background: var(--orbit-button-white-background-active);
+  --_btn-foreground: var(--orbit-button-white-foreground-active);
+}
+
+/* Focus: Figma has NO focus variant for Button — ring values are DECISION tokens. */
+.orbit-button:focus-visible {
+  outline: var(--orbit-button-focus-ring-width) solid var(--orbit-button-focus-ring-color);
+  outline-offset: var(--orbit-button-focus-ring-offset);
+}
+
+/* Disabled: Figma has NO disabled variant for Button.
+   DECISION: native disabled attribute only (blocks clicks, leaves tab order); no colours invented. */
+.orbit-button:disabled {
+  cursor: not-allowed;
+}

@@ -1,0 +1,120 @@
+# Figma vs implementation — comparison report
+
+**Date:** 2026-12-02 · **Figma source:** read-only plugin exports `../doc/botton figma-export.json`, `inputfield figma-export.json`, `check box figma-export.json` (file `zMlVb3IiVFD4fzfCtyHxqu`, duplicated to drafts; node IDs identical to the original).
+
+**Method:**
+1. Expected values were read from the exports for every variant: 109 Button, 9 InputField, 12 Checkbox.
+2. The components were rendered in Storybook, and the browser's **computed styles and measured boxes** were compared with those values by script.
+3. Hover was confirmed with a real mouse and Focus with a real Tab key press.
+4. Accessibility was checked with axe-core on the rendered stories.
+
+| Status | Meaning |
+|---|---|
+| **MATCH** | Measured in the browser and equal to the Figma export |
+| **MISMATCH** | Measured and different from Figma |
+| **NOT VERIFIED** | Figma has no value for it, or it can't be measured. Needs confirmation |
+
+> Measurement note: the browser pane runs at 150% display scaling. Chrome therefore reports 1px borders as 0.67px (one physical pixel). The CSS value was checked separately and is `1px`.
+
+---
+
+## Summary
+
+| Component | Checks | MATCH | MISMATCH | NOT VERIFIED |
+|---|---|---|---|---|
+| Button | 36 rendered variants × 14–16 checks, plus a real hover | all | 0 (1 found and **fixed**: icon–label gap) | 5 |
+| Input | 9 Figma states + bubble, ≈20 checks each | all | 0 | 4 |
+| Checkbox | 12 Figma states, 9–13 checks each | all box checks | 0 | 3 (label / description) |
+
+---
+
+## 1. Button (`92:1340`)
+
+| Item | Figma | React | Status |
+|---|---|---|---|
+| Properties: Type (6), Size (3), State (3), IconOnly, Label, IconLeft / IconRight + swaps | 10 properties | `variant`, `size`, `:hover` / `:active`, `icon`, `children`, `iconLeft` / `iconRight` | **MATCH** (`Type` → `variant` is a documented rename) |
+| Background, 6 types × None / Hover / Active | e.g. Primary `#008F7B` / `#007565` / `#006153` | identical for all 18 | **MATCH** |
+| Text colour, 6 types × 3 states | e.g. Primary Subtle `#007061` / `#005C4F` / `#004239` | identical for all 18 | **MATCH** |
+| Hover rule really applied | — | real mouse hover gives `#007565` on Primary | **MATCH** |
+| Height, Small / Normal / Large | 32 / 44 / 56 | 32 / 44 / 56 | **MATCH** |
+| Padding | 8 / 12 / 16 | 8 / 12 / 16 | **MATCH** |
+| Corner radius | 8 / 8 / 12 | 8 / 8 / 12 | **MATCH** |
+| Border | none on any variant | none (0px) | **MATCH** |
+| Label text | 13/16 · 15/20 · 16/24, weight 500 | same | **MATCH** |
+| Label spacers (Start / End spacing) | 4 / 4 / 8 | 4 / 4 / 8 | **MATCH** |
+| Icon size | 16 / 20 / 24 | 16 / 20 / 24 | **MATCH** |
+| Icon-only width | 32 / 44 / 56 (square) | 32 / 44 / 56 | **MATCH** |
+| **Icon ↔ label distance** | **8 / 8 / 8**: Small and Normal = icon wrapper padding 4 + spacer 4; Large = spacer 8 (no wrapper) | was 4 / 4 / 8 → **now 8 / 8 / 8**, both icons, measured | **MATCH** (fixed, see M1) |
+| Duplicate default variant `2002:203` | identical to `92:1341` in every value | — | MATCH (no code impact; clean up in Figma) |
+| Font face | Circular20 | system fallback (font not licensed) | **NOT VERIFIED**: glyph shapes and text widths differ |
+| Icon drawings | Orbit icons (not exported) | placeholder SVGs | **NOT VERIFIED** (sizes match) |
+| Icon colour in icon-only buttons | Figma's placeholder icon is White at 20% opacity | icons use the label colour | **NOT VERIFIED** |
+| Focus state | not designed | DECISION ring: Blue Normal 2px | **NOT VERIFIED** (no Figma source) |
+| Disabled state | not designed | native `disabled`, no styling | **NOT VERIFIED** (no Figma source) |
+| Accessibility | — | native button, keyboard, names, axe | **MATCH**, except the Figma colour contrast below |
+| Contrast: white on Product Normal | 4.02:1 | same (axe "serious") | Figma value. **Needs design decision** |
+
+## 2. Input (InputField `311:260`)
+
+| Item | Figma | React | Status |
+|---|---|---|---|
+| Properties: Type, Focus, Disabled, Label, Help / Error message, Prefix / Suffix | 11 properties | `help` / `error`, real focus, `disabled`, `label`, `prefix` / `suffix` | **MATCH** |
+| Field height and padding | 44 / 12 (8 of 9 variants) | 44 / 12 | **MATCH** |
+| Field height, Default + unfocused (`311:261`) | **40 / padding 10** | 44 / 12 | **NOT VERIFIED**: conflicting Figma variant; 44 chosen |
+| Radius / background | 8 / White | 8 / White | **MATCH** |
+| Border: Default · Help · Error · Focus · Error+Focus | Cloud Dark · Blue · Red · Blue · Red | same | **MATCH** |
+| Disabled: Default · Help · Error | Cloud Normal bg; border Cloud Dark · Cloud Dark · Red | same | **MATCH** |
+| Border drawn inside (doesn't add height) | inside stroke | inset shadow, 44px measured | **MATCH** |
+| Label | 15/20, 500, Ink Dark | same | **MATCH** |
+| Label → field gap | 4 | 4 | **MATCH** |
+| Help / Error icon before the label | 16px, Blue / Red, gap 4, inset 4 | same (also in disabled) | **MATCH** (glyph is a placeholder) |
+| Value text | 16/20, 450, Ink Dark | same | **MATCH** |
+| Placeholder | Ink Light | Ink Light (also disabled) | **MATCH** |
+| Message bubble shown only when focused | Focus=True variants only | hidden unfocused, shown focused | **MATCH** |
+| Bubble: height, padding, radius, colours, text, gap, close, arrow, position | 36 · 8/12 · 8 · Blue/Red · White 15/20/450 · 8 · 20 · 8×4 inset 8 · flush above the label row, full width | identical | **MATCH** |
+| Disabled field with a typed value: text colour | not shown in Figma (disabled variants only show the placeholder, in Ink Light) | **Ink Light `#657890`**, measured | DECISION (owner chose Ink Light, 2026-12-02) |
+| Prefix / suffix icon colour | placeholder glyph has no colour | inherits | **NOT VERIFIED** |
+| Bubble close behaviour | icon only, no behaviour | closes until refocus; Escape too | DECISION |
+| Accessibility | — | label, `aria-describedby`, `aria-invalid`, axe clean | **MATCH** |
+
+## 3. Checkbox (`9:3221`)
+
+| Item | Figma | React | Status |
+|---|---|---|---|
+| Properties: State (4) × Selected (3) | 12 variants | `hasError`, `disabled`, focus, `checked`, `indeterminate` | **MATCH** |
+| Control / box size | 24 / 20 | 24 / 20 | **MATCH** |
+| Box radius / border width | 6 / 1 | 6 / 1 | **MATCH** |
+| Default: No · Yes · Indeterminate | no fill + Cloud Dark · Blue fill, white check · Blue fill, white minus | same | **MATCH** |
+| Focus (real Tab): No · Yes | Blue border + 2px Blue Light ring (radius 8) | same | **MATCH** |
+| Error: No · Yes · Indeterminate | Red border + 2px Red Light ring (also over the blue fill) | same | **MATCH** |
+| Disabled: No · Yes · Indeterminate | Cloud Normal + Cloud Dark · Cloud Dark fill + Cloud Normal icon | same | **MATCH** |
+| Icon size | 16 | 16 | **MATCH** (glyph is a placeholder) |
+| **Label and description text, box ↔ text gap** | in "Checkbox with text" (`1:2969`), **not exported** | unstyled: 16px black, **no gap** | **NOT VERIFIED** (kept pending as agreed) |
+| Disabled label colour | no disabled "with text" variant in Figma | unstyled | **NOT VERIFIED** |
+| Accessibility | — | native checkbox, mixed state, name and description, axe clean | **MATCH** |
+| Contrast: border / rings on white | 1.72:1 / ≈1.1:1 | same | Figma values. **Needs design decision** |
+
+---
+
+## Confirmed mismatch: FIXED (approved 2026-12-02)
+
+**Result after the fix (measured in Storybook):** icon ↔ text = 8px on both sides for Small, Normal and Large; heights 32 / 44 / 56 and padding unchanged. New token `--orbit-button-{small,normal}-icon-spacing` = 4 (verified from 37 wrapper frames, both IconLeft and IconRight); `--orbit-button-large-icon-spacing` = not-found (no wrapper on Large). `pnpm check`: 56 tests pass.
+
+**Original finding:**
+
+**M1 — Button icon ↔ label distance (Small and Normal).**
+- **Figma:** the icon sits in a wrapper with 4px padding on the label side (`IconLeft Wrapper` padding-right 4, `IconRight Wrapper` padding-left 4), plus the label's own 4px spacer, so 8px in total. Large has no wrapper; its 8px spacer gives 8px.
+- **Fix:**
+  - Add a verified token `--orbit-button-{size}-icon-spacing` (Small 4, Normal 4 from the wrapper padding; Large 0 because Large has no wrapper), mapped in `apply-figma-values.mjs`.
+  - Apply it as the icon's side padding in `Button.css`.
+  - Add a test that measures the 8px distance.
+- **Scope:** Button only. No change to other sizes or variants.
+
+## Decisions needed from you (not fixed without your answer)
+
+1. ~~Disabled Input value colour~~: **decided: Ink Light** (DECISION token `--orbit-input-field-text-color-disabled`).
+2. ~~Checkbox label / description~~: **decided: keep pending**. Listed as a known limitation; needs an export of "Checkbox with text" (`1:2969`).
+3. ~~Input Default-unfocused 40px vs 44px~~: **decided: keep 44px** (8 of 9 Figma variants).
+4. ~~Contrast~~: **decided: keep as designed**. Listed as a known limitation for the design owner (Primary text 4.02:1; borders 1.72:1; rings ≈1.1:1).
+
+All decisions were made by the project owner on 2026-12-02.

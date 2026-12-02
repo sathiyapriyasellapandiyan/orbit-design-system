@@ -1,0 +1,45 @@
+# Change log
+
+## 0.2.1 — 2026-12-02 · Visual validation
+
+### Added
+- `docs/figma-comparison-report.md`: every component measured in Storybook against the Figma exports (MATCH / MISMATCH / NOT VERIFIED).
+
+### Fixed
+- **Button icon ↔ label spacing** at Small and Normal was 4px; Figma is 8px (icon wrapper padding 4 + label spacer 4). New verified token `--orbit-button-{small,normal}-icon-spacing`; Large has no wrapper in Figma. Test added (56 tests).
+- **Disabled Input text** rendered black because Figma has no value. It's now **Ink Light** (owner decision, recorded as a DECISION token).
+
+## 0.2.0 — 2026-12-02 · Figma values applied
+
+### Added
+- Read-only plugin exports of Button, InputField and Checkbox (`../doc/*figma-export.json`), reviewed in `analysis/raw/figma-values-review.md`.
+- **Primitive tokens:** the 37 Orbit library variables (colour, space, radius) and 4 library text styles the components are bound to, plus the Circular20 font family. All verified, each recording its Figma variable or style ID.
+- `tokens/scripts/apply-figma-values.mjs` (`pnpm tokens:apply`): a reviewed token → node / layer / property map. It rebuilds `tokens.json`, aliasing primitives wherever Figma binds a variable.
+- Tests for the Input bubble, the label icons and the primitive aliases (55 tests).
+
+### Changed
+- `tokens.json` restructured: 195 tokens, **178 verified**, 4 decisions, 12 unverified, 1 not found.
+- **Button:** per-size radius (Large 12px), label spacers, no border (Figma has none), focus ring from DECISION tokens.
+- **Input:** redesigned to match Figma. Help / Error icon before the label, a message bubble above the field shown only on focus (close button + Escape), Help border Blue Normal, borders drawn inside the 44px field.
+- **Checkbox:** 24px control with a 20px box, focus / error ring as in Figma (2px Blue Light / Red Light), disabled and selected colours.
+- Storybook banner now reports verified / decision / pending counts; new HelpFocused and ErrorFocused stories.
+
+### Corrected
+- Earlier docs said the file has no variables. It has no *local* ones, but the components are bound to a linked library.
+
+## 0.1.0 — 2026-12-02
+
+### Added
+- Project structure: `@orbit-ds/tokens` (separate package) and `@orbit-ds/react` (components), plus Storybook in `apps/storybook`.
+- Verified Figma **structure** for Button (`92:1340`), InputField (`311:260`) and Checkbox (`9:3221`, `1:2969`): properties, variants, node IDs → `analysis/raw/figma-structure-2026-12-02.json`.
+- `tokens/tokens.json` with 133 token slots (2 semantic, 131 component), each recording its Figma source node. **All values unverified.**
+- Token build (`build-tokens.mjs`): validation (namespace, duplicates, aliases, cycles, status rules) and generated `tokens.css` / `tokens.ts`.
+- Extractor `extract-from-figma-export.mjs`: turns read-only plugin exports into a reviewable values file.
+- React components: `Button`, `Input`, `Checkbox`, with tests (51), stories and documentation.
+- Validation script `scripts/validate.mjs`.
+
+### Known gaps
+- No design values yet: the Figma MCP Starter-plan limit stopped value extraction. See README → "Current status".
+
+### Decisions
+- See README → "Assumptions and decisions".

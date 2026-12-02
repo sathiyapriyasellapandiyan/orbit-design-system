@@ -1,0 +1,134 @@
+/*
+ * Orbit Checkbox (Figma: Checkbox 9:3221 + "Checkbox with text" 1:2969).
+ * All visual values come from --orbit-* tokens.
+ * A native <input type="checkbox"> sits invisibly on top of the control, so mouse, keyboard,
+ * forms and screen readers all use the real control.
+ *
+ * Figma geometry: a 24px frame holds a 20px "Shape" (the box). Focus and Error add an "Outline"
+ * ring: 24px, 2px stroke inside, radius 8 — i.e. a 2px ring hugging the box. It is drawn here
+ * with box-shadow (spread = ring width).
+ */
+
+.orbit-checkbox {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--orbit-checkbox-gap);
+  cursor: pointer;
+  font-family: var(--orbit-font-family-base), var(--orbit-font-family-fallback);
+}
+
+.orbit-checkbox__control {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--orbit-checkbox-control-size);
+  height: var(--orbit-checkbox-control-size);
+}
+
+.orbit-checkbox__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.orbit-checkbox__box {
+  --_cb-background: var(--orbit-checkbox-box-background);
+  --_cb-border-color: var(--orbit-checkbox-box-border-color);
+  --_cb-ring: none;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--orbit-checkbox-box-size);
+  height: var(--orbit-checkbox-box-size);
+  border-style: solid;
+  border-width: var(--orbit-checkbox-box-border-width);
+  border-color: var(--_cb-border-color);
+  border-radius: var(--orbit-checkbox-box-radius);
+  background-color: var(--_cb-background);
+  box-shadow: var(--_cb-ring);
+  color: var(--orbit-checkbox-box-icon-color);
+  font-size: var(--orbit-checkbox-box-icon-size);
+  pointer-events: none;
+}
+
+.orbit-checkbox__check,
+.orbit-checkbox__dash {
+  display: none;
+}
+
+/* Figma Selected=Yes / Indeterminate: blue fill. Figma draws no separate border here, so the
+   border takes the fill colour (DECISION: keeps the box the same size in every state). */
+.orbit-checkbox__input:checked + .orbit-checkbox__box,
+.orbit-checkbox__input:indeterminate + .orbit-checkbox__box {
+  --_cb-background: var(--orbit-checkbox-box-background-selected);
+  --_cb-border-color: var(--orbit-checkbox-box-background-selected);
+}
+.orbit-checkbox__input:checked:not(:indeterminate) + .orbit-checkbox__box .orbit-checkbox__check {
+  display: block;
+}
+.orbit-checkbox__input:indeterminate + .orbit-checkbox__box .orbit-checkbox__dash {
+  display: block;
+}
+
+/* Figma State=Focus: blue box border + light ring */
+.orbit-checkbox__input:focus-visible + .orbit-checkbox__box {
+  --_cb-border-color: var(--orbit-checkbox-box-border-color-focus);
+  --_cb-ring: 0 0 0 var(--orbit-focus-ring-width) var(--orbit-focus-ring-color);
+}
+
+/* Figma State=Error: red box border + light red ring (also over the selected fill) */
+.orbit-checkbox--error .orbit-checkbox__box {
+  --_cb-border-color: var(--orbit-checkbox-box-border-color-error);
+  --_cb-ring: 0 0 0 var(--orbit-focus-ring-width) var(--orbit-checkbox-box-error-ring-color);
+}
+.orbit-checkbox--error .orbit-checkbox__input:checked + .orbit-checkbox__box,
+.orbit-checkbox--error .orbit-checkbox__input:indeterminate + .orbit-checkbox__box {
+  --_cb-border-color: var(--orbit-checkbox-box-border-color-error);
+}
+
+/* Figma State=Disabled */
+.orbit-checkbox--disabled {
+  cursor: not-allowed;
+}
+.orbit-checkbox--disabled .orbit-checkbox__box {
+  --_cb-background: var(--orbit-checkbox-box-background-disabled);
+  --_cb-border-color: var(--orbit-checkbox-box-border-color-disabled);
+  --_cb-ring: none;
+  color: var(--orbit-checkbox-box-icon-color-disabled);
+}
+.orbit-checkbox--disabled .orbit-checkbox__input:checked + .orbit-checkbox__box,
+.orbit-checkbox--disabled .orbit-checkbox__input:indeterminate + .orbit-checkbox__box {
+  --_cb-background: var(--orbit-checkbox-box-background-selected-disabled);
+  --_cb-border-color: var(--orbit-checkbox-box-background-selected-disabled);
+}
+
+/* ---- Text (Figma "Checkbox with text" — values not exported yet, see tokens.json) ---- */
+.orbit-checkbox__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--orbit-checkbox-text-gap);
+}
+
+.orbit-checkbox__label {
+  font-size: var(--orbit-checkbox-label-font-size);
+  line-height: var(--orbit-checkbox-label-line-height);
+  font-weight: var(--orbit-checkbox-label-font-weight);
+  color: var(--orbit-checkbox-label-color);
+}
+.orbit-checkbox--disabled .orbit-checkbox__label {
+  color: var(--orbit-checkbox-label-color-disabled);
+}
+
+.orbit-checkbox__description {
+  font-size: var(--orbit-checkbox-description-font-size);
+  line-height: var(--orbit-checkbox-description-line-height);
+  color: var(--orbit-checkbox-description-color);
+}

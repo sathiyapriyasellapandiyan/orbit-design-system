@@ -1,0 +1,170 @@
+/*
+ * Orbit Input (Figma: InputField 311:260) — all visual values come from --orbit-* tokens.
+ * Figma variants: Type (Default | Help | Error) × Focus × Disabled.
+ */
+
+.orbit-input {
+  display: flex;
+  flex-direction: column;
+  gap: var(--orbit-input-stack-gap);
+  font-family: var(--orbit-input-font-family), var(--orbit-font-family-fallback);
+}
+
+/* ---- Label row (Figma "Label" / "Wrapper") ---- */
+.orbit-input__header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--orbit-input-label-icon-gap);
+}
+.orbit-input__header--with-icon {
+  padding-inline-start: var(--orbit-input-label-icon-inset);
+}
+
+.orbit-input__label {
+  font-size: var(--orbit-input-label-font-size);
+  line-height: var(--orbit-input-label-line-height);
+  font-weight: var(--orbit-input-label-font-weight);
+  color: var(--orbit-input-label-color);
+}
+
+.orbit-input__label-icon {
+  display: inline-flex;
+  flex: none;
+  font-size: var(--orbit-input-label-icon-size);
+}
+.orbit-input--help .orbit-input__label-icon {
+  color: var(--orbit-input-label-icon-color-help);
+}
+.orbit-input--error .orbit-input__label-icon {
+  color: var(--orbit-input-label-icon-color-error);
+}
+
+/* ---- Field (Figma "Input") ---- */
+.orbit-input__field {
+  --_input-border-color: var(--orbit-input-field-border-color);
+
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: var(--orbit-input-field-padding-y) var(--orbit-input-field-padding-x);
+  gap: var(--orbit-input-field-gap);
+  /* Figma strokes the field INSIDE its frame, so the border must not add to the height:
+     an inset shadow draws the same line without changing the box size. */
+  border: 0;
+  box-shadow: inset 0 0 0 var(--orbit-input-field-border-width) var(--_input-border-color);
+  border-radius: var(--orbit-input-field-radius);
+  background-color: var(--orbit-input-field-background);
+}
+
+.orbit-input__control {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none; /* Figma shows focus by changing the field border (Focus=True) */
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--orbit-input-field-font-size);
+  line-height: var(--orbit-input-field-line-height);
+  font-weight: var(--orbit-input-field-font-weight);
+  color: var(--orbit-input-field-text-color);
+  caret-color: var(--orbit-input-field-text-color); /* Figma _Text "Indicator" */
+}
+
+.orbit-input__control::placeholder {
+  color: var(--orbit-input-field-placeholder-color);
+  opacity: 1;
+}
+
+.orbit-input__affix {
+  display: inline-flex;
+  flex: none;
+  width: var(--orbit-input-field-icon-size);
+  height: var(--orbit-input-field-icon-size);
+  color: var(--orbit-input-field-icon-color);
+}
+.orbit-input__affix > svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Border by state. Order matters: Help < Focus < Error; Disabled resets all but Error. */
+.orbit-input--help .orbit-input__field {
+  --_input-border-color: var(--orbit-input-field-border-color-help);
+}
+.orbit-input__field:focus-within {
+  --_input-border-color: var(--orbit-input-field-border-color-focus);
+}
+.orbit-input--error .orbit-input__field {
+  --_input-border-color: var(--orbit-input-field-border-color-error);
+}
+.orbit-input--disabled:not(.orbit-input--error) .orbit-input__field {
+  --_input-border-color: var(--orbit-input-field-border-color-disabled);
+}
+.orbit-input--disabled .orbit-input__field {
+  background-color: var(--orbit-input-field-background-disabled);
+}
+.orbit-input--disabled .orbit-input__control {
+  color: var(--orbit-input-field-text-color-disabled);
+  cursor: not-allowed;
+}
+
+/* ---- Message bubble (Figma "Message": Container + Arrow), shown only while focused ---- */
+.orbit-input__message {
+  --_msg-background: var(--orbit-input-message-background-help);
+
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  z-index: 1;
+  display: none;
+  flex-direction: column;
+}
+.orbit-input__message--error {
+  --_msg-background: var(--orbit-input-message-background-error);
+}
+.orbit-input:focus-within .orbit-input__message:not([data-dismissed]) {
+  display: flex;
+}
+
+.orbit-input__message-body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--orbit-input-message-gap);
+  padding: var(--orbit-input-message-padding-y) var(--orbit-input-message-padding-x);
+  border-radius: var(--orbit-input-message-radius);
+  background-color: var(--_msg-background);
+  color: var(--orbit-input-message-text-color);
+  font-size: var(--orbit-input-message-font-size);
+  line-height: var(--orbit-input-message-line-height);
+  font-weight: var(--orbit-input-message-font-weight);
+}
+
+.orbit-input__message-text {
+  flex: 1 1 auto;
+}
+
+.orbit-input__message-close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: var(--orbit-input-message-close-size);
+  cursor: pointer;
+}
+
+.orbit-input__message-arrow {
+  align-self: flex-start;
+  margin-inline-start: var(--orbit-input-message-arrow-inset);
+  width: var(--orbit-input-message-arrow-width);
+  height: var(--orbit-input-message-arrow-height);
+  background-color: var(--_msg-background);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}

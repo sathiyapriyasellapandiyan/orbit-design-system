@@ -1,0 +1,52 @@
+# ---- Dependencies ----
+node_modules/
+.pnpm-store/
+
+# ---- Build output ----
+dist/
+build/
+apps/storybook/storybook-static/
+*.tsbuildinfo
+
+# ---- Test output ----
+coverage/
+
+# ---- Generated review files (rebuild with: pnpm tokens:extract <exports>) ----
+analysis/raw/figma-values.json
+
+# ---- Raw Figma plugin exports (large; add deliberately if you want them versioned) ----
+figma-export*.json
+*figma-export.json
+
+# ---- Environment files and secrets: never commit ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+secrets/
+credentials*.json
+.npmrc
+
+# ---- Logs ----
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# ---- Editors and tools ----
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.claude/settings.local.json
+*.swp
+
+# ---- Operating system / cloud-drive files ----
+.DS_Store
+Thumbs.db
+desktop.ini
+*.gdoc
+*.gsheet
+.~lock.*

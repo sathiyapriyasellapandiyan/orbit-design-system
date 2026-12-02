@@ -1,0 +1,7 @@
+packages:
+  - "tokens"
+
+# Install scripts stay blocked (pnpm default). esbuild ships its Windows binary as an
+# optional dependency, so its postinstall script is not needed; deny it explicitly.
+allowBuilds:
+  esbuild: false

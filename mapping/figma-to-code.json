@@ -1,0 +1,77 @@
+{
+  "version": "0.1.0",
+  "figmaFileKey": "zMlVb3IiVFD4fzfCtyHxqu",
+  "inspectedAt": "2026-12-02",
+  "entries": [
+    {
+      "figmaName": "Button",
+      "figmaComponentSetId": "92:1340",
+      "figmaPageId": "92:1339",
+      "family": "Button",
+      "parent": null,
+      "classification": "standalone component set (variants via props)",
+      "reactComponent": "Button",
+      "targetPath": "src/components/Button/Button.tsx",
+      "stylePath": "src/components/Button/Button.css",
+      "storyPath": "apps/storybook/stories/Button.stories.tsx",
+      "tokenPrefix": "--orbit-button-",
+      "propertyMap": {
+        "Type": "variant",
+        "Size": "size",
+        "State": "CSS :hover / :active",
+        "IconOnly": "icon (without children)",
+        "Label#6782:0": "children",
+        "IconLeft#6761:18 + ↳ IconLeft instance#6761:16": "iconLeft",
+        "IconRight#6761:17 + ↳ IconRight instance#6761:19": "iconRight",
+        "↳ Icon instance#6770:24": "icon"
+      }
+    },
+    {
+      "figmaName": "InputField",
+      "figmaComponentSetId": "311:260",
+      "figmaPageId": "311:224",
+      "relatedSets": { "_Text": "313:183" },
+      "family": "InputField",
+      "parent": null,
+      "classification": "standalone component set; InputField Inline (311:353) and Password (311:434) are future variants or separate families — UNVERIFIED",
+      "reactComponent": "Input",
+      "targetPath": "src/components/Input/Input.tsx",
+      "stylePath": "src/components/Input/Input.css",
+      "storyPath": "apps/storybook/stories/Input.stories.tsx",
+      "tokenPrefix": "--orbit-input-",
+      "propertyMap": {
+        "Type=Default|Help|Error": "derived from help / error props",
+        "Focus": "CSS :focus-within",
+        "Disabled": "disabled",
+        "Label#6919:41 + ↳ Text#6919:48": "label",
+        "Help message#6919:70": "help",
+        "Error message#6919:62": "error",
+        "Prefix#6918:14 + ↳ Prefix instance#6917:6": "prefix",
+        "Suffix#6918:22 + ↳ Suffix instance#6918:10": "suffix"
+      }
+    },
+    {
+      "figmaName": "Checkbox",
+      "figmaComponentSetId": "9:3221",
+      "figmaPageId": "9:3212",
+      "relatedComponents": { "Checkbox with text": "1:2969" },
+      "family": "Checkbox",
+      "parent": null,
+      "classification": "standalone component set",
+      "reactComponent": "Checkbox",
+      "targetPath": "src/components/Checkbox/Checkbox.tsx",
+      "stylePath": "src/components/Checkbox/Checkbox.css",
+      "storyPath": "apps/storybook/stories/Checkbox.stories.tsx",
+      "tokenPrefix": "--orbit-checkbox-",
+      "propertyMap": {
+        "Selected=No|Yes": "checked / defaultChecked",
+        "Selected=Indeterminate": "indeterminate",
+        "State=Focus": "CSS :focus-visible",
+        "State=Error": "hasError",
+        "State=Disabled": "disabled",
+        "Label#1:2": "label",
+        "Description#1:3 + Show description#1:1": "description"
+      }
+    }
+  ]
+}
