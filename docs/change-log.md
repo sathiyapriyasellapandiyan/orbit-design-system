@@ -1,5 +1,15 @@
 # Change log
 
+## 0.2.2 — 2026-12-03 · Button Storybook accuracy
+
+### Added
+- **Button "All States" story:** every Type × State (None / Hover / Active, plus Focus and Disabled marked as implementation decisions) side by side, with and without icons, like the Figma component set. Uses `storybook-addon-pseudo-states` 10.6.9 (dev only, by the Storybook team, MIT) to show `:hover`, `:active` and `:focus-visible` without a mouse.
+- **Figma-like demo icons** in the Button stories: "Placeholder" (rounded square, radius 3, text colour at 20%) and a "Chevron forward" lookalike drawn to the exact Figma glyph bounds. The real Orbit vector path wasn't exported.
+
+### Verified
+- Re-measured 39 Button renders against the Figma export, plus all 60 buttons in the new grid: every design value matches. Icon colour = label colour (confirmed from Figma). The remaining ~2px width difference comes from the Circular20 font not being installed (system fallback).
+- No change to the Button component, its tokens or tests. `pnpm check`: 56 tests pass.
+
 ## 0.2.1 — 2026-12-02 · Visual validation
 
 ### Added

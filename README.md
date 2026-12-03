@@ -38,7 +38,7 @@ This is a **demo / learning project**. It contains three components: **Button**,
 | Runtime | Node.js 24, pnpm 12.23 (workspace) |
 | UI | React 19.2.9, TypeScript 5.9.3 |
 | Build / dev server | Vite 7.3.8 |
-| Component catalogue | Storybook 10.6.9 (`@storybook/react-vite`, addon-docs, addon-a11y) |
+| Component catalogue | Storybook 10.6.9 (`@storybook/react-vite`, addon-docs, addon-a11y, storybook-addon-pseudo-states) |
 | Tests | Vitest 4.1.12, Testing Library (React 16.3.3, user-event 14.6.13, jest-dom 7.0.1), jsdom 27.4.0 |
 | Accessibility checks | axe-core 4.14.1 (in unit tests and in Storybook) |
 | Styling | Plain CSS with CSS custom properties (`--orbit-*`); no CSS framework |

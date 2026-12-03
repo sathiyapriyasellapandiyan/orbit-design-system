@@ -46,9 +46,10 @@
 | Icon-only width | 32 / 44 / 56 (square) | 32 / 44 / 56 | **MATCH** |
 | **Icon ↔ label distance** | **8 / 8 / 8**: Small and Normal = icon wrapper padding 4 + spacer 4; Large = spacer 8 (no wrapper) | was 4 / 4 / 8 → **now 8 / 8 / 8**, both icons, measured | **MATCH** (fixed, see M1) |
 | Duplicate default variant `2002:203` | identical to `92:1341` in every value | — | MATCH (no code impact; clean up in Figma) |
-| Font face | Circular20 | system fallback (font not licensed) | **NOT VERIFIED**: glyph shapes and text widths differ |
-| Icon drawings | Orbit icons (not exported) | placeholder SVGs | **NOT VERIFIED** (sizes match) |
-| Icon colour in icon-only buttons | Figma's placeholder icon is White at 20% opacity | icons use the label colour | **NOT VERIFIED** |
+| Font face | Circular20 | system fallback (confirmed not installed, 2026-12-03) | **MISMATCH (font)**: text ≈2px narrower, so a "Label" Button is 55.3 / 68.1 / 86.5 wide vs Figma 57 / 70 / 89. Fix needs licensed font files |
+| Icon drawings | "Placeholder" (rounded square, radius 3, 20% opacity) · "Chevron forward" (7 × 11.16 at 6.5, 4.42 in a 20px box) | stories now use the same placeholder and a chevron drawn to the same bounds (2026-12-03) | Placeholder **MATCH**; chevron **NOT VERIFIED** (exact vector not exported; bounds match) |
+| Icon colour | glyph colour = label colour in every type (e.g. Product Dark on Primary Subtle) | icons use `currentColor` = label colour | **MATCH** (measured, 18 combinations) |
+| Storybook state view | Figma shows None / Hover / Active as static variants | "All States" story shows them side by side (pseudo-states add-on); 60 buttons measured | **MATCH** |
 | Focus state | not designed | DECISION ring: Blue Normal 2px | **NOT VERIFIED** (no Figma source) |
 | Disabled state | not designed | native `disabled`, no styling | **NOT VERIFIED** (no Figma source) |
 | Accessibility | — | native button, keyboard, names, axe | **MATCH**, except the Figma colour contrast below |
