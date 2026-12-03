@@ -97,8 +97,10 @@
 | Check glyph | 9.31 × 7.89 at 3.26, 4.06 in the 16px box | was 11 × 9 → now 9.31 × 7.89 at 3.26, 4.06, measured | **MATCH** in size and position (shape is a lookalike: vector not exported) — fixed 2026-12-03 |
 | Minus glyph | bar 8.26 × 1.2 at 3.87, 7.40 | was 10 × 2 → now 8.26 × 1.20 at 3.87, 7.40, measured | **MATCH** — fixed 2026-12-03 |
 | Storybook state view | 12 variants (State × Selected), boxes only | "All States" grid, Focus row via pseudo-states; 12/12 measured | **MATCH** |
-| **Label and description text, box ↔ text gap** | in "Checkbox with text" (`1:2969`), **not exported** | unstyled: 16px black, **no gap** | **NOT VERIFIED** (kept pending as agreed) |
-| Disabled label colour | no disabled "with text" variant in Figma | unstyled | **NOT VERIFIED** |
+| Box ↔ text gap / label ↔ description gap | 8 (Space 200) / 0 | 8 / 0, measured | **MATCH** — read with the Figma MCP 2026-12-04 |
+| Label | 15/20 Medium w500, Ink Dark #252A31, wrapper 24px (2 / 2 padding) | same, measured (24px high, top 0) | **MATCH** (font: Circular20 not installed, see Font) |
+| Description | 13/16 Book w450, Ink Normal #4F5E71, at y 24 | same, measured (16px high, top 24); total height 40 | **MATCH** |
+| Disabled label colour | no disabled "with text" variant in Figma | keeps Ink Dark (DECISION D29) | **NOT FOUND in Figma** |
 | Accessibility | — | native checkbox, mixed state, name and description, axe clean | **MATCH** |
 | Contrast: border / rings on white | 1.72:1 / ≈1.1:1 | same | Figma values. **Needs design decision** |
 
@@ -121,7 +123,7 @@
 ## Decisions needed from you (not fixed without your answer)
 
 1. ~~Disabled Input value colour~~: **decided: Ink Light** (DECISION token `--orbit-input-field-text-color-disabled`).
-2. ~~Checkbox label / description~~: **decided: keep pending**. Listed as a known limitation; needs an export of "Checkbox with text" (`1:2969`).
+2. ~~Checkbox label / description~~: **decided: keep pending** — since resolved (2026-12-04): read from "Checkbox with text" (`1:2969`) with the Figma MCP.
 3. ~~Input Default-unfocused 40px vs 44px~~: **decided: keep 44px** (8 of 9 Figma variants).
 4. ~~Contrast~~: **decided: keep as designed**. Listed as a known limitation for the design owner (Primary text 4.02:1; borders 1.72:1; rings ≈1.1:1).
 

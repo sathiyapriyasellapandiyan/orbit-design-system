@@ -16,7 +16,7 @@ Derived from the project FRD (`../doc/frd.docx`, *AI-Driven Figma-to-Storybook D
 | ID | Requirement | Acceptance | Status |
 |---|---|---|---|
 | OR-FX-01 [FR-FX-01/02] | Read the Orbit Figma file's pages, component sets, properties and variants. | Stored in `analysis/raw/` with node IDs. | **Done** (structure) |
-| OR-FX-02 [FR-FX-02] | Read the visual values of every in-scope variant. | Values extracted for every variant. | **Done** via read-only plugin exports (Button, InputField, Checkbox). "Checkbox with text" not exported |
+| OR-FX-02 [FR-FX-02] | Read the visual values of every in-scope variant. | Values extracted for every variant. | **Done** via read-only plugin exports (Button, InputField, Checkbox). "Checkbox with text" read with the Figma MCP (2026-12-04) |
 | OR-FX-03 [FR-FX-05] | Record file key, version and extraction date. | Present in raw files and `tokens.json` meta. | Partial: version ID not readable by plugin or MCP; record by hand |
 | OR-FX-04 [FR-FX-06] | Identify items by node ID, not by name. | Token sources and mapping use node IDs. | **Done** |
 | OR-TK-01 [FR-TK-01/03] | Single token registry; every value maps to exactly one CSS variable. | `build-tokens.mjs` rejects duplicates. | **Done** |
@@ -24,7 +24,7 @@ Derived from the project FRD (`../doc/frd.docx`, *AI-Driven Figma-to-Storybook D
 | OR-TK-03 | Track source and verification status per token; export only verified (and labelled decisions). | Status rules enforced; tests. | **Done** |
 | OR-TK-04 | Orbit namespace (`--orbit-*`, `@orbit-ds/*`); no foreign namespaces. | `pnpm validate`. | **Done** |
 | OR-TK-05 | No circular or dangling aliases; tiers alias downward only. | Validator and tests. | **Done** |
-| OR-TK-06 | Fill all token values from Figma. | Every token verified, not-found or an explicit decision. | **Mostly done**: 227 tokens; 208 verified, 7 decisions, 2 not found, 10 unverified (Checkbox text) |
+| OR-TK-06 | Fill all token values from Figma. | Every token verified, not-found or an explicit decision. | **Done**: 232 tokens; 222 verified, 7 decisions, 3 not found, 0 unverified |
 | OR-CM-01 [FR-CM-02/04] | Figma → code mapping table in the repo. | `mapping/figma-to-code.json`. | **Done** |
 | OR-CF-01 [FR-CF-06] | Keyboard support, focus management, correct roles. | Tests and axe. | **Done** |
 | OR-CF-02 [FR-CF-07] | One library entry point. | `src/index.ts`. | **Done** |

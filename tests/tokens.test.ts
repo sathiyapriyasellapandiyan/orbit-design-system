@@ -53,18 +53,20 @@ describe('Orbit token registry', () => {
 
   it('rejects verified tokens without a value or Figma source', () => {
     const d = clone();
-    d.component.checkbox.gap.status = 'verified';
+    // test-only token, so the test does not depend on which real tokens are still pending
+    d.component.button['test-pending'] = { $type: 'dimension', $value: null, status: 'verified', source: { figmaNodeId: '1:1' } };
     const { errors } = validateTokens(d);
     expect(errors.some((e: string) => e.includes('verified token has no value'))).toBe(true);
-    d.component.checkbox.gap.$value = 4;
-    d.component.checkbox.gap.source = null;
+    d.component.button['test-pending'].$value = 4;
+    d.component.button['test-pending'].source = null;
     expect(validateTokens(d).errors.some((e: string) => e.includes('source.figmaNodeId'))).toBe(true);
   });
 
   it('rejects a verified token that aliases an unverified one', () => {
     const d = clone();
-    // component.checkbox.gap is still unverified ("Checkbox with text" not exported)
-    d.component.button.test = { $type: 'dimension', $value: '{component.checkbox.gap}', status: 'verified', source: { figmaNodeId: '1:1' } };
+    // test-only unverified token (every real token may be verified by now)
+    d.component.button['test-pending'] = { $type: 'dimension', $value: null, status: 'unverified' };
+    d.component.button.test = { $type: 'dimension', $value: '{component.button.test-pending}', status: 'verified', source: { figmaNodeId: '1:1' } };
     expect(validateTokens(d).errors.some((e: string) => e.includes('aliases unverified'))).toBe(true);
   });
 

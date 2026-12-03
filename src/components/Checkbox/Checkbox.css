@@ -110,7 +110,9 @@
   --_cb-border-color: var(--orbit-checkbox-box-background-selected-disabled);
 }
 
-/* ---- Text (Figma "Checkbox with text" — values not exported yet, see tokens.json) ---- */
+/* ---- Text (Figma "Checkbox with text" 1:2969, read with the Figma MCP) ----
+ * Figma: box (24px) + 8px gap + a column holding LabelWrapper (24px high: 2px padding above and
+ * below a 20px label line, so the label centres on the box) and the Description (13/16). */
 .orbit-checkbox__text {
   display: flex;
   flex-direction: column;
@@ -122,13 +124,17 @@
   line-height: var(--orbit-checkbox-label-line-height);
   font-weight: var(--orbit-checkbox-label-font-weight);
   color: var(--orbit-checkbox-label-color);
+  padding-block: var(--orbit-checkbox-label-padding-y);
 }
+/* Figma has no disabled "Checkbox with text" (token is not-found). DECISION D29: until it exists,
+   the label keeps its normal colour; the disabled box and cursor show the state. */
 .orbit-checkbox--disabled .orbit-checkbox__label {
-  color: var(--orbit-checkbox-label-color-disabled);
+  color: var(--orbit-checkbox-label-color-disabled, var(--orbit-checkbox-label-color));
 }
 
 .orbit-checkbox__description {
   font-size: var(--orbit-checkbox-description-font-size);
   line-height: var(--orbit-checkbox-description-line-height);
+  font-weight: var(--orbit-checkbox-description-font-weight);
   color: var(--orbit-checkbox-description-color);
 }

@@ -34,10 +34,10 @@ Token registry tests (`tests/tokens.test.ts`) check: validation passes, Orbit-on
 
 | Check | Result |
 |---|---|
-| `tokens:check` | Passed: 198 → 227 tokens (208 verified, 7 decisions, 10 unverified, 2 not found), generated files up to date |
+| `tokens:check` | Passed: 232 tokens (222 verified, 7 decisions, 0 unverified, 3 not found), generated files up to date |
 | `typecheck` | Passed (root and tokens package) |
 | `test` | Passed: 5 files, 75 tests |
-| `validate` | Passed: 30 code files, 3 stylesheets, 157 token references |
+| `validate` | Passed: 35 code files, 4 stylesheets, 190 token references |
 | Lockfile | In sync (`pnpm install --frozen-lockfile --offline`) |
 | Imports | 29 source files scanned: no broken relative imports, no undeclared packages, no unused dependencies |
 | Leftovers | No logs, temp, backup, env or key files; no TODO / debugger; `console.log` only in CLI scripts (intended output) |
@@ -69,5 +69,4 @@ The rendered text uses the fallback font, not Circular20 (not licensed), so glyp
 | Check | Blocker |
 |---|---|
 | Pixel-level visual regression | Needs Figma renders of the variants (MCP `get_screenshot`, limited by plan) and baseline images |
-| Checkbox label / description | "Checkbox with text" not exported |
 | Storybook test runner in CI | Not set up in this phase (needs a CI environment). |

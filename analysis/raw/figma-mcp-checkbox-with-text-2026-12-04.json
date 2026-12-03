@@ -1,0 +1,20 @@
+{
+  "source": {
+    "fileKey": "6VT58yNhJHJmo4ldywUj79",
+    "fileName": "[Orbit Design System] Components (Community) (Copy)",
+    "method": "Official Figma MCP, read-only use_figma call (2026-12-04)",
+    "note": "Copied verbatim from the MCP response. Same format as figma-mcp-inputfield-variants-2026-12-04.json: layers flattened by path; colour '{id}' and 'bv' ids are short variable ids (full ids in 'variables')."
+  },
+  "variables": [
+    {"id":"VariableID:2d880c2a13421e08e720f80a665ccc56eafc33b1/4646:224","name":"Space/Space 200","type":"FLOAT","value":8,"remote":true},
+    {"id":"VariableID:a8492ff4219987188a2d2f211a078d9e1d016be3/4645:126","name":"Color/Cloud/Cloud Dark","type":"COLOR","value":"#BAC7D5","remote":true},
+    {"id":"VariableID:ba9b053e4db73c04791406e6d9716007c66df38f/4646:236","name":"Border radius/Radius 150","type":"FLOAT","value":6,"remote":true},
+    {"id":"VariableID:9fafb967eaa11cab014e6a5acc20940eae309cdf/4645:107","name":"Color/Ink/Ink Dark","type":"COLOR","value":"#252A31","remote":true},
+    {"id":"VariableID:f19e741d7e1c3967eee5c7c101b2b9ecb3450682/4645:101","name":"Color/Ink/Ink Normal","type":"COLOR","value":"#4F5E71","remote":true}
+  ],
+  "styles": [
+    {"id":"S:69203969a0ca86af0c1e24fa4c178ca26955d6a4,3307:6","name":"Text/Normal/Medium","size":15,"lh":{"unit":"PIXELS","value":20}},
+    {"id":"S:936d0cc57d3adb79193c61c34422266a2dc74bbe,3135:4","name":"Text/Small/Regular","size":13,"lh":{"unit":"PIXELS","value":16}}
+  ],
+  "sets": [{"id":"1:2969","n":"Checkbox with text","t":"COMPONENT","parent":"FRAME:Checkbox with text:509:55190","desc":"Radio (desktop) Radios enable users to pick exactly one option from a group. 🔎 radio, selection control","props":{"Show description#1:1":"BOOLEAN =true","Label#1:2":"TEXT =\"Label\"","Description#1:3":"TEXT =\"Additional information\""},"base":{"v":"Checkbox with text","id":"1:2969","nodes":{".":{"wh":"222x40","al":"H p0/0/0/0 g8 M M","sz":"FH","bv":"itemSpacing={4646:224}"},".>Checkbox":{"wh":"24x24","t":"INSTANCE","sz":"FF","mc":"Checkbox/State=Default, Selected=No"},".>Checkbox>Shape":{"wh":"20x20","t":"RECTANGLE","r":6,"s":"#BAC7D5{4645:126} w1 I","bv":"topLeftR={4646:236} topRightR={4646:236} bottomLeftR={4646:236} bottomRightR={4646:236}"},".>Wrapper":{"wh":"190x40","al":"V p0/0/0/0 g0 C M","sz":"FH"},".>Wrapper>LabelWrapper":{"wh":"190x24","al":"H p2/0/2/0 g0 M M","sz":"FH"},".>Wrapper>LabelWrapper>Label":{"wh":"190x20","t":"TEXT","sz":"FH","f":"#252A31{4645:107}","ref":"characters:Label#1:2","ch":"Label","font":"Circular20 Medium 15/20 w500","tx":"L HEIGHT","ts":"3307:6"},".>Wrapper>Description":{"wh":"190x16","t":"TEXT","sz":"FH","f":"#4F5E71{4645:101}","ref":"visible:Show description#1:1,characters:Description#1:3","ch":"Additional information","font":"Circular20 Book 13/16 w450","tx":"L HEIGHT","ts":"3135:4"}}},"diffs":[]}]
+}

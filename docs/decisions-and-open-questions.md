@@ -27,7 +27,7 @@ Everything here is an **implementation choice** (not a Figma fact) or a question
 | D19 | System fallback font after Circular20 | Commercial font, not licensed here |
 | D20 | Disabled Input typed text uses Ink Light | Not shown in Figma; owner chose Ink Light (2026-12-02) |
 | D21 | Figma colour contrast kept as designed | Owner decision (2026-12-02); flagged as a known limitation |
-| D22 | Checkbox label / description stay unverified until "Checkbox with text" is exported | Owner decision (2026-12-02) |
+| D22 | ~~Checkbox label / description stay unverified until "Checkbox with text" is exported~~ — resolved 2026-12-04: read with the Figma MCP | Owner decision (2026-12-02) |
 
 | D23 | Inline label is an option on Input (`labelPosition="inline"`), not a separate component | Same behaviour and field; avoids duplicated code (owner approved 2026-12-04) |
 | D24 | InputPassword shows the strength meter only when `strength` is passed; the app decides the level | Figma always shows "Medium"; a meter without a real level would mislead (owner approved) |
@@ -35,10 +35,11 @@ Everything here is an **implementation choice** (not a Figma fact) or a question
 | D26 | Inline: no prefix together with help / error | Figma's Inline Help / Error variants have no Prefix layer (owner approved) |
 | D27 | Token values for Inline / Password come from a saved Figma MCP reading (`analysis/raw/figma-mcp-inputfield-variants-2026-12-04.json`) read by `tokens:apply` | Verified Figma data without a plugin export (owner approved) |
 | D28 | Password show / hide button focus ring: Blue Normal, 2px (decision tokens) | Figma has no focus design for it |
+| D29 | Disabled Checkbox label keeps its normal colour (Ink Dark); `checkbox.label.color-disabled` stays not-found | Figma has no disabled "Checkbox with text"; the disabled box shows the state |
 
 ## Open questions for the design owner
 
-1. **Checkbox label / description styles:** export "Checkbox with text" (`1:2969`) to verify the last tokens.
+1. ~~Checkbox label / description styles~~: resolved 2026-12-04 (read with the Figma MCP). Still open: should a disabled label look different? Figma has no disabled "Checkbox with text".
 2. **Duplicate Button variant:** `Type=Primary, Size=Normal, State=None, IconOnly=False` exists twice (`92:1341`, `2002:203`), identical. Remove one in Figma.
 3. **Button disabled and focus** aren't designed.
 4. **Contrast:** Primary text 4.02:1; Cloud Dark borders 1.72:1; Blue Light / Red Light rings ≈1.1:1.

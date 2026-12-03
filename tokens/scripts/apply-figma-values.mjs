@@ -159,6 +159,33 @@ for (const s of styles.values()) {
   styleAlias.set(s.id, `primitive.${segs.join('.')}`);
 }
 
+// Library text styles that only the Figma MCP readings use (e.g. Text/Small/Regular).
+// Size and line height come from the style; the weight from a text layer that uses it.
+for (const e of mcpExtracts) {
+  for (const s of e.styles ?? []) {
+    if (styleAlias.has(s.id)) continue;
+    const segs = textStylePath(s.name);
+    if (!segs) continue;
+    const short = s.id.split(',').pop();
+    let user = null;
+    for (const set of e.sets) {
+      for (const v of [{ id: set.base.id, layers: set.base.nodes }, ...set.diffs.map(d => ({ id: d.id, layers: d.d }))]) {
+        for (const n of Object.values(v.layers)) if (n && n.ts === short && n.font) { user = { id: v.id, font: n.font }; break; }
+        if (user) break;
+      }
+      if (user) break;
+    }
+    const weight = user ? Number(user.font.match(/ w(\d+)$/)?.[1]) : null;
+    const src = extra => ({ fileKey: e.source?.fileKey ?? null, figmaNodeId: user?.id ?? null, figmaStyleId: s.id, figmaStyleName: s.name, method: 'figma-mcp-text-style', ...extra });
+    setPath(doc.primitive, [...segs, 'font-size'], { $type: 'dimension', $value: s.size, status: 'verified', source: src(), description: `${s.name} font size` });
+    setPath(doc.primitive, [...segs, 'line-height'], { $type: 'dimension', $value: s.lh?.unit === 'PIXELS' ? s.lh.value : null, status: s.lh?.unit === 'PIXELS' ? 'verified' : 'unverified', source: src(), description: `${s.name} line height` });
+    setPath(doc.primitive, [...segs, 'font-weight'], weight
+      ? { $type: 'fontWeight', $value: weight, status: 'verified', source: src({ readFrom: 'text layer using the style' }), description: `${s.name} weight` }
+      : { $type: 'fontWeight', $value: null, status: 'unverified', source: src(), description: `${s.name} weight` });
+    styleAlias.set(s.id, `primitive.${segs.join('.')}`);
+  }
+}
+
 // Font family (read from text runs)
 const anyText = [...nodes.values()].find(n => n.type === 'TEXT' && n.textSegments?.[0]?.fontName?.family);
 for (const n of nodes.values()) if (n.type === 'TEXT') for (const sg of n.textSegments ?? []) if (sg.fontName?.family) fontFamilies.add(sg.fontName.family);
@@ -431,8 +458,8 @@ const checkbox = {
 // ---------- Figma MCP extract: InputField Inline / Password and _Validation ----------
 // Values come from analysis/raw/figma-mcp-inputfield-variants-*.json (read-only MCP reading).
 // Each token records the set, variant, layer path and property, like the plugin-export tokens.
-const mcp = mcpExtracts.find(e => e.sets.some(s => s.id === '311:353'));
-if (mcp) {
+/** Readers for one saved Figma MCP extract (analysis/raw/figma-mcp-*.json). */
+function makeMcpReader(mcp) {
   const MCP_KEY = mcp.source?.fileKey ?? null;
   const fullVar = new Map(mcp.variables.map(v => [v.id.split('/').pop(), v.id]));
   const fullStyle = new Map(mcp.styles.map(s => [s.id.split(',').pop(), s.id]));
@@ -498,7 +525,37 @@ if (mcp) {
     const v = mcpVariant(setId, variantName);
     return { $type, $value: value, status: 'verified', source: { fileKey: MCP_KEY, figmaNodeId: v.id, figmaVariant: variantName, figmaProperty: how, method: 'figma-mcp-derived' }, description };
   }
+  return { mcpVariant, figMcp, figMcpDerived };
+}
 
+// ---------- "Checkbox with text" (1:2969) from the Figma MCP ----------
+// Fills the label / description / gap tokens when no plugin export of 1:2969 was given.
+const mcpCheckbox = mcpExtracts.find(e => e.sets.some(s => s.id === '1:2969'));
+if (mcpCheckbox && !nodes.has('1:2969')) {
+  const { figMcp } = makeMcpReader(mcpCheckbox);
+  const CT = '1:2969', V = 'Checkbox with text';
+  checkbox.gap = figMcp(CT, V, '', 'itemSpacing', 'Gap between box and text');
+  checkbox['text-gap'] = figMcp(CT, V, 'Wrapper', 'itemSpacing', 'Gap between label and description');
+  checkbox.label = {
+    'font-size': figMcp(CT, V, 'Wrapper>LabelWrapper>Label', 'fontSize', 'Label font size'),
+    'line-height': figMcp(CT, V, 'Wrapper>LabelWrapper>Label', 'lineHeight', 'Label line height'),
+    'font-weight': figMcp(CT, V, 'Wrapper>LabelWrapper>Label', 'fontWeight', 'Label font weight'),
+    color: figMcp(CT, V, 'Wrapper>LabelWrapper>Label', 'fill', 'Label colour'),
+    'padding-y': figMcp(CT, V, 'Wrapper>LabelWrapper', 'paddingTop', 'Space above and below the label, so its 20px line centres on the 24px box'),
+    'color-disabled': { $type: 'color', $value: null, status: 'not-found', source: { fileKey: mcpCheckbox.source?.fileKey ?? null, figmaNodeId: CT, figmaProperty: 'Label fills (disabled)', method: 'figma-mcp' }, description: 'Label colour when disabled — Figma has no disabled "Checkbox with text"' }
+  };
+  checkbox.description = {
+    'font-size': figMcp(CT, V, 'Wrapper>Description', 'fontSize', 'Description font size'),
+    'line-height': figMcp(CT, V, 'Wrapper>Description', 'lineHeight', 'Description line height'),
+    'font-weight': figMcp(CT, V, 'Wrapper>Description', 'fontWeight', 'Description font weight'),
+    color: figMcp(CT, V, 'Wrapper>Description', 'fill', 'Description colour')
+  };
+}
+
+// ---------- InputField Inline / Password and _Validation from the Figma MCP ----------
+const mcp = mcpExtracts.find(e => e.sets.some(s => s.id === '311:353'));
+if (mcp) {
+  const { mcpVariant, figMcp, figMcpDerived } = makeMcpReader(mcp);
   const IL = '311:353', PW = '311:434', VA = '313:191';
   const ilBase = 'Type=Default, Focus=False, Disabled=False';
   const ilHelpFocus = 'Type=Help, Focus=True, Disabled=False';

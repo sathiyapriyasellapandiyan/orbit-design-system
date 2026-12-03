@@ -20,7 +20,7 @@
 | Input field padding | 12 | `--orbit-input-field-padding-x/-y` → `--orbit-space-300` |
 | Input field gap (prefix / text / suffix) | 8 | `--orbit-input-field-gap` → `--orbit-space-200` |
 | Input message bubble padding | 8 / 12 | `--orbit-input-message-padding-y/-x` → `--orbit-space-200/300` |
-| Checkbox gap / text gap | — | **UNVERIFIED** ("Checkbox with text" not exported) |
+| Checkbox gap / text gap | 8 (Space 200) / 0 | **VERIFIED** (Figma MCP, `1:2969`) |
 
 **Conflict:** InputField `Type=Default, Focus=False, Disabled=False` (`311:261`) uses padding 10 / 12 (40px tall, not bound to variables). All 8 other variants use Space 300 (44px). **DECISION:** use 44px everywhere (open question).
 

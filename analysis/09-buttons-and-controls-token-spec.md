@@ -101,7 +101,7 @@ There are no border tokens: **NOT FOUND** (no strokes on any Button variant).
 
 **DECISION:** selected boxes use the fill colour as their border, so the box keeps the same size in every state. Figma draws no separate border there, so this looks identical.
 
-**UNVERIFIED (10):** `gap`, `text-gap`, `label-*` (5), `description-*` (3). They need an export of "Checkbox with text" (`1:2969`).
+**VERIFIED from "Checkbox with text" (`1:2969`, Figma MCP 2026-12-04):** `gap` → space-200 (8), `text-gap` 0, `label-*` → Text/Normal/Medium + ink-dark, `label-padding-y` 2, `description-*` → Text/Small/Regular + ink-normal. **NOT FOUND:** `label-color-disabled` (no disabled variant; DECISION D29).
 
 ---
 

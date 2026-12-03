@@ -70,6 +70,9 @@ export const orbitTokenNames = [
   "primitive.text.normal-regular.font-size",
   "primitive.text.normal-regular.line-height",
   "primitive.text.normal-regular.font-weight",
+  "primitive.text.small-regular.font-size",
+  "primitive.text.small-regular.line-height",
+  "primitive.text.small-regular.font-weight",
   "primitive.font.family.base",
   "primitive.font.family.fallback",
   "semantic.focus.ring-color",
@@ -240,9 +243,11 @@ export const orbitTokenNames = [
   "component.checkbox.label.line-height",
   "component.checkbox.label.font-weight",
   "component.checkbox.label.color",
+  "component.checkbox.label.padding-y",
   "component.checkbox.label.color-disabled",
   "component.checkbox.description.font-size",
   "component.checkbox.description.line-height",
+  "component.checkbox.description.font-weight",
   "component.checkbox.description.color"
 ] as const;
 
@@ -725,6 +730,33 @@ export const orbitTokenList: readonly OrbitToken[] = [
     "value": 450,
     "status": "verified",
     "figmaNodeId": "311:303"
+  },
+  {
+    "name": "primitive.text.small-regular.font-size",
+    "cssVar": "--orbit-text-small-regular-font-size",
+    "tier": "primitive",
+    "type": "dimension",
+    "value": 13,
+    "status": "verified",
+    "figmaNodeId": "1:2969"
+  },
+  {
+    "name": "primitive.text.small-regular.line-height",
+    "cssVar": "--orbit-text-small-regular-line-height",
+    "tier": "primitive",
+    "type": "dimension",
+    "value": 16,
+    "status": "verified",
+    "figmaNodeId": "1:2969"
+  },
+  {
+    "name": "primitive.text.small-regular.font-weight",
+    "cssVar": "--orbit-text-small-regular-font-weight",
+    "tier": "primitive",
+    "type": "fontWeight",
+    "value": 450,
+    "status": "verified",
+    "figmaNodeId": "1:2969"
   },
   {
     "name": "primitive.font.family.base",
@@ -2063,8 +2095,8 @@ export const orbitTokenList: readonly OrbitToken[] = [
     "cssVar": "--orbit-checkbox-gap",
     "tier": "component",
     "type": "dimension",
-    "value": null,
-    "status": "unverified",
+    "value": "{primitive.space.200}",
+    "status": "verified",
     "figmaNodeId": "1:2969"
   },
   {
@@ -2072,8 +2104,8 @@ export const orbitTokenList: readonly OrbitToken[] = [
     "cssVar": "--orbit-checkbox-text-gap",
     "tier": "component",
     "type": "dimension",
-    "value": null,
-    "status": "unverified",
+    "value": 0,
+    "status": "verified",
     "figmaNodeId": "1:2969"
   },
   {
@@ -2225,8 +2257,8 @@ export const orbitTokenList: readonly OrbitToken[] = [
     "cssVar": "--orbit-checkbox-label-font-size",
     "tier": "component",
     "type": "dimension",
-    "value": null,
-    "status": "unverified",
+    "value": "{primitive.text.normal-medium.font-size}",
+    "status": "verified",
     "figmaNodeId": "1:2969"
   },
   {
@@ -2234,8 +2266,8 @@ export const orbitTokenList: readonly OrbitToken[] = [
     "cssVar": "--orbit-checkbox-label-line-height",
     "tier": "component",
     "type": "dimension",
-    "value": null,
-    "status": "unverified",
+    "value": "{primitive.text.normal-medium.line-height}",
+    "status": "verified",
     "figmaNodeId": "1:2969"
   },
   {
@@ -2243,8 +2275,8 @@ export const orbitTokenList: readonly OrbitToken[] = [
     "cssVar": "--orbit-checkbox-label-font-weight",
     "tier": "component",
     "type": "fontWeight",
-    "value": null,
-    "status": "unverified",
+    "value": "{primitive.text.normal-medium.font-weight}",
+    "status": "verified",
     "figmaNodeId": "1:2969"
   },
   {
@@ -2252,8 +2284,17 @@ export const orbitTokenList: readonly OrbitToken[] = [
     "cssVar": "--orbit-checkbox-label-color",
     "tier": "component",
     "type": "color",
-    "value": null,
-    "status": "unverified",
+    "value": "{primitive.color.ink.dark}",
+    "status": "verified",
+    "figmaNodeId": "1:2969"
+  },
+  {
+    "name": "component.checkbox.label.padding-y",
+    "cssVar": "--orbit-checkbox-label-padding-y",
+    "tier": "component",
+    "type": "dimension",
+    "value": 2,
+    "status": "verified",
     "figmaNodeId": "1:2969"
   },
   {
@@ -2262,7 +2303,7 @@ export const orbitTokenList: readonly OrbitToken[] = [
     "tier": "component",
     "type": "color",
     "value": null,
-    "status": "unverified",
+    "status": "not-found",
     "figmaNodeId": "1:2969"
   },
   {
@@ -2270,8 +2311,8 @@ export const orbitTokenList: readonly OrbitToken[] = [
     "cssVar": "--orbit-checkbox-description-font-size",
     "tier": "component",
     "type": "dimension",
-    "value": null,
-    "status": "unverified",
+    "value": "{primitive.text.small-regular.font-size}",
+    "status": "verified",
     "figmaNodeId": "1:2969"
   },
   {
@@ -2279,8 +2320,17 @@ export const orbitTokenList: readonly OrbitToken[] = [
     "cssVar": "--orbit-checkbox-description-line-height",
     "tier": "component",
     "type": "dimension",
-    "value": null,
-    "status": "unverified",
+    "value": "{primitive.text.small-regular.line-height}",
+    "status": "verified",
+    "figmaNodeId": "1:2969"
+  },
+  {
+    "name": "component.checkbox.description.font-weight",
+    "cssVar": "--orbit-checkbox-description-font-weight",
+    "tier": "component",
+    "type": "fontWeight",
+    "value": "{primitive.text.small-regular.font-weight}",
+    "status": "verified",
     "figmaNodeId": "1:2969"
   },
   {
@@ -2288,8 +2338,8 @@ export const orbitTokenList: readonly OrbitToken[] = [
     "cssVar": "--orbit-checkbox-description-color",
     "tier": "component",
     "type": "color",
-    "value": null,
-    "status": "unverified",
+    "value": "{primitive.color.ink.normal}",
+    "status": "verified",
     "figmaNodeId": "1:2969"
   }
 ];
@@ -2315,7 +2365,8 @@ export const tokenSource = {
     "botton figma-export.json",
     "inputfield figma-export.json",
     "check box figma-export.json",
-    "figma-mcp-inputfield-variants-2026-12-04.json"
+    "figma-mcp-inputfield-variants-2026-12-04.json",
+    "figma-mcp-checkbox-with-text-2026-12-04.json"
   ],
   "fileVersionId": null
 } as const;

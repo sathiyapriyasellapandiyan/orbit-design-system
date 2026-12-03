@@ -196,27 +196,26 @@ Figma file ─▶ read-only export (plugin or Figma MCP) ─▶ pnpm tokens:appl
 |---|---|
 | Button | ✅ Matches Figma for all types, sizes, states and icon layouts (measured) |
 | Input | ✅ Matches Figma for all 9 states, including the message bubble (measured) |
-| Checkbox | ✅ Box matches all 12 Figma states. ⏳ Label / description text not yet verified |
+| Checkbox | ✅ Box matches all 12 Figma states; label and description match "Checkbox with text" (measured) |
 | Input inline / InputPassword | ✅ All 9 + 9 Figma variants match, strength meter levels match (measured) |
-| Tokens | 227 total: 208 verified · 7 decisions · 10 unverified · 2 not found |
+| Tokens | 232 total: 222 verified · 7 decisions · 0 unverified · 3 not found |
 | Tests and checks | ✅ 75 tests, type check, token check, project validation, Storybook build |
 | Visual comparison | [docs/figma-comparison-report.md](docs/figma-comparison-report.md) |
 
 ## Known limitations and future improvements
 
 **Known limitations**
-- **Checkbox label / description styles** are not verified ("Checkbox with text", Figma `1:2969`, wasn't exported). The text is unstyled and sits directly next to the box.
+- **Disabled Checkbox label:** Figma has no disabled "Checkbox with text", so the label keeps its normal colour.
 - **Font:** Figma uses *Circular20*, a commercial font. It isn't included; a system font is shown instead, so text widths differ slightly from Figma.
 - **Icons:** Orbit's icon drawings weren't exported. Simple placeholder icons are used; their *sizes* match Figma.
 - **Colour contrast (as designed in Figma):** white text on the Primary button is 4.02:1 (WCAG asks for 4.5:1). Input/Checkbox borders (1.72:1) and focus/error rings (≈1.1:1) are below 3:1. Kept as designed; flagged for the design owner.
 - **Not designed in Figma:** Button focus and disabled looks, Input/Checkbox hover. The Button focus ring is an implementation decision.
 - **Input height:** one Figma variant is 40px, the other eight are 44px; 44px is used everywhere.
-- **Figma plugin exports are not in this repository** (the Inline / Password MCP reading is: `analysis/raw/figma-mcp-inputfield-variants-2026-12-04.json`). To re-run `tokens:apply` for Button, Input and Checkbox, export those sets again.
+- **Figma plugin exports are not in this repository** (the Figma MCP readings are: `analysis/raw/figma-mcp-*.json`). To re-run `tokens:apply` for Button, Input and Checkbox, export those sets again.
 - **InputPassword:** Figma has no "visibility off" icon and no rule for strength; the eye stays the same and the app supplies the level.
 - **Not published:** the packages are private workspace packages; there's no npm release or CI pipeline yet.
 
 **Future improvements**
-- Export "Checkbox with text" and verify the remaining checkbox tokens.
 - License and load the Circular20 web font, and bring in the Orbit icon set.
 - Add the next components (e.g. Radio, Switch, Textarea) following [CONTRIBUTING.md](CONTRIBUTING.md).
 - Continuous integration (run `pnpm check` on every pull request) and visual regression tests.

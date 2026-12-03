@@ -1,5 +1,17 @@
 # Change log
 
+## 0.3.1 — 2026-12-04 · Checkbox label and description from Figma
+
+### Added
+- **Checkbox text tokens from the Figma MCP:** saved reading of "Checkbox with text" (`1:2969`) in `analysis/raw/figma-mcp-checkbox-with-text-2026-12-04.json`; `tokens:apply` now reads any number of MCP readings.
+- New library primitive **Text/Small/Regular** (13/16, weight 450). New tokens `checkbox.label.padding-y` (2) and `checkbox.description.font-weight`.
+- Checkbox label: 15/20 Medium (Text/Normal/Medium), Ink Dark, 2px padding above and below so it centres on the 24px box. Description: 13/16 (Text/Small/Regular), Ink Normal. Box ↔ text gap 8 (Space 200); label ↔ description gap 0.
+- `checkbox.label.color-disabled` is **not found** (Figma has no disabled "Checkbox with text"); the label keeps Ink Dark when disabled (DECISION D29).
+- Tokens: 232 total: 222 verified · 7 decisions · 0 unverified · 3 not found. Tests: 75.
+
+### Verified (measured in Storybook against the Figma reading)
+- With description: 40px high, gap 8, label 24px high (2 / 2 padding, 20px line), description at 24px, 16px high; font sizes, weights and colours match.
+
 ## 0.3.0 — 2026-12-04 · Input inline label and InputPassword
 
 ### Added
