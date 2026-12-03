@@ -24,7 +24,7 @@ Derived from the project FRD (`../doc/frd.docx`, *AI-Driven Figma-to-Storybook D
 | OR-TK-03 | Track source and verification status per token; export only verified (and labelled decisions). | Status rules enforced; tests. | **Done** |
 | OR-TK-04 | Orbit namespace (`--orbit-*`, `@orbit-ds/*`); no foreign namespaces. | `pnpm validate`. | **Done** |
 | OR-TK-05 | No circular or dangling aliases; tiers alias downward only. | Validator and tests. | **Done** |
-| OR-TK-06 | Fill all token values from Figma. | Every token verified, not-found or an explicit decision. | **Mostly done**: 198 tokens; 181 verified, 5 decisions, 2 not found, 10 unverified (Checkbox text) |
+| OR-TK-06 | Fill all token values from Figma. | Every token verified, not-found or an explicit decision. | **Mostly done**: 227 tokens; 208 verified, 7 decisions, 2 not found, 10 unverified (Checkbox text) |
 | OR-CM-01 [FR-CM-02/04] | Figma → code mapping table in the repo. | `mapping/figma-to-code.json`. | **Done** |
 | OR-CF-01 [FR-CF-06] | Keyboard support, focus management, correct roles. | Tests and axe. | **Done** |
 | OR-CF-02 [FR-CF-07] | One library entry point. | `src/index.ts`. | **Done** |

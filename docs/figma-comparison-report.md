@@ -126,3 +126,35 @@
 4. ~~Contrast~~: **decided: keep as designed**. Listed as a known limitation for the design owner (Primary text 4.02:1; borders 1.72:1; rings ≈1.1:1).
 
 All decisions were made by the project owner on 2026-12-02.
+
+---
+
+## 4. Input inline label (Figma InputField Inline `311:353`) — added 2026-12-04
+
+Source: Figma MCP reading `analysis/raw/figma-mcp-inputfield-variants-2026-12-04.json`. Measured in Storybook ("Inline All States").
+
+| Item | Figma | React | Status |
+|---|---|---|---|
+| Height | 44 (field only, no label above) | 44 | **MATCH** |
+| Label position | inside the field, before the value, starting at padding 12 | same | **MATCH** |
+| Label text | 16/20 Medium, Ink Normal `#4F5E71`, truncates | same | **MATCH** |
+| Label → value gap | 12 (Space 300) | 12 | **MATCH** |
+| Help / Error icon | 16px, Blue / Red, 4px before the label | same | **MATCH** |
+| Borders / background (9 variants) | as InputField | same | **MATCH** (9/9) |
+| Bubble | inset 8 (327 wide), reaches 12px over the field top, arrow at 16, close on Help only | same | **MATCH** |
+| Prefix with Help / Error | not present in Figma | not shown (warning in development) | **MATCH** |
+| Font | Circular20 | system fallback | font not installed (known) |
+
+## 5. InputPassword (Figma InputField Password `311:434` + _Validation `313:191`) — added 2026-12-04
+
+| Item | Figma | React | Status |
+|---|---|---|---|
+| Overall size | 343 × 88 (label, field, meter) | 343 × 88 | **MATCH** |
+| Label, field, borders, bubble (9 variants) | as InputField | same | **MATCH** (9/9) |
+| Show / hide button | "Visibility" 20px, Ink Dark, 12px from the right edge | same; glyph 16.66 × 11.12 vs 16.67 × 11.11 | **MATCH** in size and position (shape is a lookalike) |
+| Button behaviour / "visibility off" icon | not designed | toggles `type`, name changes, focus stays in field | DECISION (D25) |
+| Meter position | 4px below the field, 16px tall | same | **MATCH** |
+| Bar / text | 4px bar, Cloud Normal track, radius full; text 13/16 Medium right-aligned; each half of the row, 16px apart | same | **MATCH** |
+| Weak / Medium / Strong | 22.22% Red · 52.78% Orange `#B36200` · 100% Green `#048724` | same | **MATCH** |
+| Meter visibility | always shown (Medium) in Figma | only when `strength` is passed | DECISION (D24) |
+| Contrast | Orange text 4.50:1, Green 4.67:1, Red 5.35:1 on white | same | passes AA (Orange exactly at the limit) |

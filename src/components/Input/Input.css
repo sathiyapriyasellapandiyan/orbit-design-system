@@ -174,3 +174,48 @@
   background-color: var(--_msg-background);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
+
+/* ---- End action (interactive control inside the field, e.g. password show / hide) ---- */
+.orbit-input__end-action {
+  display: inline-flex;
+  flex: none;
+}
+
+/* ---- Inline label (Figma InputField Inline 311:353) ----
+ * Same field as InputField; the label row moves inside the field, before the value.
+ * Figma "Wrapper": prefix, label and value share --orbit-input-inline-label-gap. */
+.orbit-input--inline {
+  position: relative;
+}
+
+.orbit-input__inline-wrapper {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  gap: var(--orbit-input-inline-label-gap);
+}
+
+.orbit-input__inline-label {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  min-width: 0;
+  gap: var(--orbit-input-label-icon-gap);
+}
+
+.orbit-input--inline .orbit-input__label {
+  flex: 0 1 auto;
+  font-size: var(--orbit-input-inline-label-font-size);
+  line-height: var(--orbit-input-inline-label-line-height);
+  font-weight: var(--orbit-input-inline-label-font-weight);
+  color: var(--orbit-input-inline-label-color);
+  cursor: inherit;
+}
+
+/* Figma 311:383 / 311:413: the bubble is inset from both edges and reaches down over the top of
+ * the field (Message y + height = overlap), so its arrow points at the inline label. */
+.orbit-input--inline .orbit-input__message {
+  inset-inline: var(--orbit-input-inline-message-inset);
+  bottom: calc(100% - var(--orbit-input-inline-message-overlap));
+}

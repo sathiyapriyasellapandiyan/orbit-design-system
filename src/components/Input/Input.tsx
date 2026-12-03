@@ -27,7 +27,19 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   suffix?: ReactNode;
   /** Accessible name of the Help bubble's close button (the Error bubble has none, as in Figma). Default: "Close message". */
   closeLabel?: string;
+  /**
+   * Where the label sits. "top" (default) = Figma InputField 311:260.
+   * "inline" = Figma InputField Inline 311:353: label inside the field, before the value.
+   */
+  labelPosition?: InputLabelPosition;
+  /**
+   * Interactive control at the end of the field, after `suffix` (for example the password
+   * show / hide button of InputPassword). Unlike `suffix`, it is not hidden from screen readers.
+   */
+  endAction?: ReactNode;
 }
+
+export type InputLabelPosition = 'top' | 'inline';
 
 function present(node: ReactNode): boolean {
   return node !== undefined && node !== null && node !== false && node !== '';
@@ -63,7 +75,21 @@ const CloseIcon = () => (
 );
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { label, help, error, prefix, suffix, id, className, disabled, closeLabel = 'Close message', 'aria-describedby': describedBy, ...rest },
+  {
+    label,
+    help,
+    error,
+    prefix,
+    suffix,
+    id,
+    className,
+    disabled,
+    closeLabel = 'Close message',
+    labelPosition = 'top',
+    endAction,
+    'aria-describedby': describedBy,
+    ...rest
+  },
   forwardedRef
 ) {
   const autoId = useId();
@@ -96,68 +122,118 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   };
 
   const icon = messageType === 'help' ? <InfoIcon /> : messageType === 'error' ? <AlertIcon /> : null;
+  const inline = labelPosition === 'inline';
+
+  // Figma InputField Inline: the Prefix layer only exists in Type=Default; with Help / Error the
+  // help / error icon takes its place, so a prefix is not shown then.
+  const showPrefix = present(prefix) && !(inline && messageType !== 'default');
+  devWarning(inline && present(prefix) && messageType !== 'default', 'Input labelPosition="inline" does not show `prefix` together with `help` / `error` (as in Figma).');
+
+  const iconEl = icon && <span className="orbit-input__label-icon">{icon}</span>;
+  const labelEl = present(label) && (
+    <label className="orbit-input__label" htmlFor={inputId}>
+      {label}
+    </label>
+  );
+  const bubble = message && (
+    <div
+      id={messageId}
+      className={cx('orbit-input__message', `orbit-input__message--${messageType}`)}
+      data-dismissed={dismissed || undefined}
+    >
+      <div className="orbit-input__message-body">
+        <span className="orbit-input__message-text">{message}</span>
+        {/* Figma: only the Help bubble (311:296 / 311:383) has a Close icon; the Error bubble is text only. */}
+        {messageType === 'help' && (
+          <button
+            type="button"
+            className="orbit-input__message-close"
+            aria-label={closeLabel}
+            tabIndex={-1}
+            onMouseDown={e => e.preventDefault() /* keep focus in the field */}
+            onClick={() => {
+              setDismissed(true);
+              inputRef.current?.focus();
+            }}
+          >
+            <CloseIcon />
+          </button>
+        )}
+      </div>
+      <span className="orbit-input__message-arrow" aria-hidden="true" />
+    </div>
+  );
+  const prefixEl = showPrefix && <span className="orbit-input__affix" aria-hidden="true">{prefix}</span>;
+  const control = (
+    <input
+      ref={mergedRef}
+      id={inputId}
+      className="orbit-input__control"
+      disabled={disabled}
+      aria-invalid={messageType === 'error' ? true : undefined}
+      aria-describedby={describedByIds}
+      {...rest}
+    />
+  );
+  const fieldEnd = (
+    <>
+      {present(suffix) && <span className="orbit-input__affix" aria-hidden="true">{suffix}</span>}
+      {present(endAction) && <span className="orbit-input__end-action">{endAction}</span>}
+    </>
+  );
 
   return (
     <div
-      className={cx('orbit-input', `orbit-input--${messageType}`, disabled && 'orbit-input--disabled', className)}
+      className={cx(
+        'orbit-input',
+        `orbit-input--${messageType}`,
+        inline && 'orbit-input--inline',
+        disabled && 'orbit-input--disabled',
+        className
+      )}
       data-type={messageType}
+      data-label-position={labelPosition}
       onBlur={handleBlur}
       onKeyDown={e => {
         // DECISION: Escape hides the bubble for keyboard users (the close button is pointer-only).
         if (e.key === 'Escape' && message && !dismissed) setDismissed(true);
       }}
     >
-      {(present(label) || message) && (
-        <div className={cx('orbit-input__header', icon && 'orbit-input__header--with-icon')}>
-          {icon && <span className="orbit-input__label-icon">{icon}</span>}
-          {present(label) && (
-            <label className="orbit-input__label" htmlFor={inputId}>
-              {label}
-            </label>
-          )}
-          {message && (
-            <div
-              id={messageId}
-              className={cx('orbit-input__message', `orbit-input__message--${messageType}`)}
-              data-dismissed={dismissed || undefined}
-            >
-              <div className="orbit-input__message-body">
-                <span className="orbit-input__message-text">{message}</span>
-                {/* Figma: only the Help bubble (311:296) has a Close icon; the Error bubble (311:312) is text only. */}
-                {messageType === 'help' && (
-                  <button
-                    type="button"
-                    className="orbit-input__message-close"
-                    aria-label={closeLabel}
-                    tabIndex={-1}
-                    onMouseDown={e => e.preventDefault() /* keep focus in the field */}
-                    onClick={() => {
-                      setDismissed(true);
-                      inputRef.current?.focus();
-                    }}
-                  >
-                    <CloseIcon />
-                  </button>
-                )}
-              </div>
-              <span className="orbit-input__message-arrow" aria-hidden="true" />
+      {inline ? (
+        <>
+          {/* Figma 311:383: the bubble sits over the top of the field, pointing at the inline label */}
+          {bubble}
+          <div className="orbit-input__field">
+            {/* Figma "Wrapper": prefix, label and value share the inline label gap */}
+            <div className="orbit-input__inline-wrapper">
+              {prefixEl}
+              {(iconEl || labelEl) && (
+                <span className="orbit-input__inline-label">
+                  {iconEl}
+                  {labelEl}
+                </span>
+              )}
+              {control}
+            </div>
+            {fieldEnd}
+          </div>
+        </>
+      ) : (
+        <>
+          {(present(label) || message) && (
+            <div className={cx('orbit-input__header', icon && 'orbit-input__header--with-icon')}>
+              {iconEl}
+              {labelEl}
+              {bubble}
             </div>
           )}
-        </div>
+          <div className="orbit-input__field">
+            {prefixEl}
+            {control}
+            {fieldEnd}
+          </div>
+        </>
       )}
-      <div className="orbit-input__field">
-        {present(prefix) && <span className="orbit-input__affix" aria-hidden="true">{prefix}</span>}
-        <input
-          ref={mergedRef}
-          id={inputId}
-          className="orbit-input__control"
-          disabled={disabled}
-          aria-invalid={messageType === 'error' ? true : undefined}
-          aria-describedby={describedByIds}
-          {...rest}
-        />
-        {present(suffix) && <span className="orbit-input__affix" aria-hidden="true">{suffix}</span>}
-      </div>
     </div>
   );
 });

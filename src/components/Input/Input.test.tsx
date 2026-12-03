@@ -164,3 +164,63 @@ describe('Input', () => {
     expect(used.filter(v => !defined.has(v))).toEqual([]);
   });
 });
+
+describe('Input labelPosition="inline" (Figma InputField Inline 311:353)', () => {
+  it('puts the label inside the field, before the value, still linked to the input', () => {
+    const { container } = render(<Input labelPosition="inline" label="Email" defaultValue="a@b.c" />);
+    const field = container.querySelector('.orbit-input__field')!;
+    const label = field.querySelector('label')!;
+    const input = screen.getByLabelText('Email');
+    expect(field).toContainElement(label);
+    expect(label.compareDocumentPosition(input) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(container.querySelector('.orbit-input')).toHaveAttribute('data-label-position', 'inline');
+    expect(container.querySelector('.orbit-input__header')).toBeNull();
+  });
+
+  it('keeps help / error behaviour: icon before the label, description, aria-invalid, bubble', () => {
+    const { container } = render(<Input labelPosition="inline" label="Name" error="Required" />);
+    const input = screen.getByLabelText('Name');
+    expect(input).toHaveAttribute('aria-invalid', 'true');
+    expect(input).toHaveAccessibleDescription('Required');
+    expect(container.querySelector('.orbit-input__inline-label .orbit-input__label-icon')).not.toBeNull();
+    expect(container.querySelector('.orbit-input--inline > .orbit-input__message')).not.toBeNull();
+  });
+
+  it('shows a prefix only for Type=Default, as in Figma', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { container, rerender } = render(<Input labelPosition="inline" label="Price" prefix={<span data-testid="pre">€</span>} />);
+    expect(screen.getByTestId('pre')).toBeInTheDocument();
+    rerender(<Input labelPosition="inline" label="Price" help="Gross" prefix={<span data-testid="pre">€</span>} />);
+    expect(screen.queryByTestId('pre')).not.toBeInTheDocument();
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('prefix'));
+    expect(container.querySelector('.orbit-input__label-icon')).not.toBeNull();
+    warn.mockRestore();
+  });
+
+  it('renders an interactive endAction that is not hidden from screen readers', () => {
+    render(<Input label="Code" endAction={<button type="button">Paste</button>} />);
+    const btn = screen.getByRole('button', { name: 'Paste' });
+    expect(btn.closest('[aria-hidden="true"]')).toBeNull();
+  });
+
+  it('has no serious accessibility violations', async () => {
+    const { container } = render(
+      <div>
+        <Input labelPosition="inline" label="Default" />
+        <Input labelPosition="inline" label="Help" help="Help message" />
+        <Input labelPosition="inline" label="Error" error="Error message" />
+        <Input labelPosition="inline" label="Disabled" disabled />
+      </div>
+    );
+    expect(await seriousViolations(container)).toEqual([]);
+  });
+
+  it('styles the inline layout only through Orbit tokens', () => {
+    const used = orbitVarsUsedIn('src/components/Input/Input.css');
+    const defined = tokenCssVars();
+    expect(used.filter(v => !defined.has(v))).toEqual([]);
+    for (const t of ['label-font-size', 'label-line-height', 'label-font-weight', 'label-color', 'label-gap', 'message-inset', 'message-overlap']) {
+      expect(used).toContain(`--orbit-input-inline-${t}`);
+    }
+  });
+});

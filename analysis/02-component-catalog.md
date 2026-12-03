@@ -8,6 +8,8 @@ Every page in the Orbit Figma file (`zMlVb3IiVFD4fzfCtyHxqu`), inspected 2026-12
 |---|---|---|---|---|---|
 | Button | `92:1339` | Button | `92:1340` | 109 | `Button` |
 | InputField | `311:224` | InputField | `311:260` | 9 | `Input` |
+| InputField | `311:224` | InputField Inline | `311:353` | 9 | `Input labelPosition="inline"` (added 2026-12-04) |
+| InputField | `311:224` | InputField Password + _Validation | `311:434`, `313:191` | 9 + 3 | `InputPassword` (added 2026-12-04) |
 | Checkbox | `9:3212` | Checkbox + Checkbox with text | `9:3221`, `1:2969` | 12 + 1 | `Checkbox` |
 
 ## Inventory by category (future work unless listed above)
@@ -20,7 +22,7 @@ Every page in the Orbit Figma file (`zMlVb3IiVFD4fzfCtyHxqu`), inspected 2026-12
 | PillButton | `317:226` | Future |
 | SocialButton | `540:399` | Future |
 | TextLink | `443:179` | Future |
-| InputField | `311:224` | **In scope** (main set only; Inline and Password sets are future) |
+| InputField | `311:224` | **In scope**: InputField, InputField Inline, InputField Password (+ _Validation) |
 | Textarea | `443:72` | Future |
 | Select | `318:409` | Future |
 | Checkbox | `9:3212` | **In scope** |

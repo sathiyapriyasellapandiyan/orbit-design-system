@@ -36,8 +36,24 @@ const nodes = new Map();
   }
 })(exportsData.flatMap(e => (e.pages ?? []).flatMap(p => p.children ?? [])), null);
 
+// Figma MCP extracts (analysis/raw/figma-mcp-*.json) are recognised by their "sets" + "variables" arrays.
+const mcpExtracts = exportsData.filter(e => Array.isArray(e.sets) && Array.isArray(e.variables));
+
 const variables = new Map();
-for (const e of exportsData) for (const v of [...(e.externalVariables ?? []), ...(e.variables ?? [])]) if (v.id && !v.unresolved) variables.set(v.id, v);
+for (const e of exportsData) {
+  if (mcpExtracts.includes(e)) continue;
+  for (const v of [...(e.externalVariables ?? []), ...(e.variables ?? [])]) if (v.id && !v.unresolved) variables.set(v.id, v);
+}
+// Library variables read through the MCP, in the same shape as plugin-export variables.
+for (const e of mcpExtracts) {
+  for (const v of e.variables) {
+    if (variables.has(v.id)) continue;
+    variables.set(v.id, {
+      id: v.id, name: v.name, resolvedType: v.type, remote: v.remote, viaMcp: e.source?.fileKey,
+      valuesByMode: { value: v.type === 'COLOR' ? { hex: v.value, alpha: 1 } : v.value }
+    });
+  }
+}
 const styles = new Map();
 for (const e of exportsData) {
   for (const s of e.externalStyles ?? []) styles.set(s.id, s);
@@ -61,8 +77,8 @@ function variablePath(name) {
   }
   m = name.match(/^Space\/Space (\d+)$/);
   if (m) return ['space', m[1]];
-  m = name.match(/^Border radius\/Radius (\d+)$/);
-  if (m) return ['radius', m[1]];
+  m = name.match(/^Border radius\/Radius (\d+|Full)$/);
+  if (m) return ['radius', kebab(m[1])];
   return null;
 }
 /** Figma text style name -> primitive path segments */
@@ -80,6 +96,18 @@ for (const n of nodes.values()) {
   const s = JSON.stringify({ b: n.boundVariables, f: n.fills, s: n.strokes });
   for (const m of s.matchAll(/"(VariableID:[^"]+)"/g)) if (!firstUse.has(m[1])) firstUse.set(m[1], n.id);
   if (typeof n.textStyleId === 'string' && n.textStyleId && !firstUse.has(n.textStyleId)) firstUse.set(n.textStyleId, n.id);
+}
+// MCP extracts: short variable ids ("4645:101") inside a variant's layers -> that variant's node id
+for (const e of mcpExtracts) {
+  const byShort = new Map(e.variables.map(v => [v.id.split('/').pop(), v.id]));
+  for (const set of e.sets) {
+    for (const v of [{ id: set.base.id, d: set.base.nodes }, ...set.diffs.map(x => ({ id: x.id, d: x.d }))]) {
+      for (const m of JSON.stringify(v.d).matchAll(/\{(\d+:\d+)\}/g)) {
+        const full = byShort.get(m[1]);
+        if (full && !firstUse.has(full)) firstUse.set(full, v.id);
+      }
+    }
+  }
 }
 
 // ---------- primitives ----------
@@ -399,6 +427,133 @@ const checkbox = {
     color: figText('Description#1:3', 'fill', 'Description colour')
   }
 };
+
+// ---------- Figma MCP extract: InputField Inline / Password and _Validation ----------
+// Values come from analysis/raw/figma-mcp-inputfield-variants-*.json (read-only MCP reading).
+// Each token records the set, variant, layer path and property, like the plugin-export tokens.
+const mcp = mcpExtracts.find(e => e.sets.some(s => s.id === '311:353'));
+if (mcp) {
+  const MCP_KEY = mcp.source?.fileKey ?? null;
+  const fullVar = new Map(mcp.variables.map(v => [v.id.split('/').pop(), v.id]));
+  const fullStyle = new Map(mcp.styles.map(s => [s.id.split(',').pop(), s.id]));
+  /** Layers of one variant: the base layers with that variant's differences applied. */
+  function mcpVariant(setId, variantName) {
+    const set = mcp.sets.find(s => s.id === setId);
+    if (!set) throw new Error(`MCP extract has no set ${setId}`);
+    const layers = JSON.parse(JSON.stringify(set.base.nodes));
+    if (set.base.v === variantName) return { id: set.base.id, layers };
+    const diff = set.diffs.find(d => d.v === variantName);
+    if (!diff) throw new Error(`MCP extract has no variant "${variantName}" in ${set.n}`);
+    for (const [p, d] of Object.entries(diff.d)) {
+      if (d === 'GONE') { delete layers[p]; continue; }
+      const merged = { ...(layers[p] ?? {}), ...d };
+      for (const k of Object.keys(merged)) if (merged[k] === null) delete merged[k];
+      layers[p] = merged;
+    }
+    return { id: diff.id, layers };
+  }
+  const bound = (node, key) => { const m = (node.bv ?? '').match(new RegExp(`(?:^| )${key}=\\{(\\d+:\\d+)\\}`)); return m ? fullVar.get(m[1]) : undefined; };
+  function mcpRead(node, prop) {
+    const al = node.al ? node.al.match(/p(\d+)\/(\d+)\/(\d+)\/(\d+) g(\d+)/) : null;
+    const font = node.font ? node.font.match(/ (\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?) w(\d+)$/) : null;
+    const paint = s => { const m = s ? s.match(/^(#[0-9A-F]{6})(?:@[\d.]+)?(?:\{(\d+:\d+)\})?/) : null; return m ? { value: m[1], variableId: m[2] ? fullVar.get(m[2]) : undefined } : { value: null }; };
+    switch (prop) {
+      case 'fill': return paint(node.f);
+      case 'stroke': return paint(node.s);
+      case 'width': return { value: node.wh ? Number(node.wh.split('x')[0]) : null };
+      case 'height': return { value: node.wh ? Number(node.wh.split('x')[1]) : null };
+      case 'x': return { value: node.abs ? Number(node.abs.split(',')[0]) : null };
+      case 'y': return { value: node.abs ? Number(node.abs.split(',')[1]) : null };
+      case 'itemSpacing': return { value: al ? Number(al[5]) : null, variableId: bound(node, 'itemSpacing') };
+      case 'paddingTop': return { value: al ? Number(al[1]) : null, variableId: bound(node, 'pTop') };
+      case 'paddingLeft': return { value: al ? Number(al[4]) : null, variableId: bound(node, 'pLeft') };
+      case 'radius': return { value: node.r ?? null, variableId: bound(node, 'topLeftR') };
+      case 'fontSize': case 'lineHeight': case 'fontWeight': {
+        const styleId = node.ts ? fullStyle.get(node.ts) : undefined;
+        const key = { fontSize: 'font-size', lineHeight: 'line-height', fontWeight: 'font-weight' }[prop];
+        if (styleId && styleAlias.has(styleId)) return { alias: `{${styleAlias.get(styleId)}.${key}}`, styleId };
+        if (!font) return { value: null };
+        return { value: Number(font[{ fontSize: 1, lineHeight: 2, fontWeight: 3 }[prop]]) };
+      }
+      default: throw new Error('unknown MCP property ' + prop);
+    }
+  }
+  /** Token from the MCP extract: set id, variant name, layer path ('' = variant root), property. */
+  function figMcp(setId, variantName, layer, prop, description, $typeOverride) {
+    const $type = $typeOverride ?? TYPE_OF[prop] ?? 'dimension';
+    const v = mcpVariant(setId, variantName);
+    const node = v.layers[layer ? '.>' + layer : '.'];
+    const source = { fileKey: MCP_KEY, figmaNodeId: v.id, figmaVariant: variantName, figmaLayer: layer || '.', figmaProperty: prop, method: 'figma-mcp' };
+    if (!node) return { $type, $value: null, status: 'not-found', source, description };
+    const r = mcpRead(node, prop);
+    if (r.variableId) source.figmaVariableId = r.variableId;
+    if (r.styleId) source.figmaStyleId = r.styleId;
+    if (r.alias) return { $type, $value: r.alias, status: 'verified', source, description };
+    if (r.value === null || r.value === undefined) return { $type, $value: null, status: 'not-found', source, description };
+    if (r.variableId && varAlias.has(r.variableId)) return { $type, $value: varAlias.get(r.variableId), status: 'verified', source, description };
+    return { $type, $value: r.value, status: 'verified', source, description };
+  }
+  /** A value computed from two measured Figma values (recorded in the description). */
+  function figMcpDerived(setId, variantName, $type, value, how, description) {
+    const v = mcpVariant(setId, variantName);
+    return { $type, $value: value, status: 'verified', source: { fileKey: MCP_KEY, figmaNodeId: v.id, figmaVariant: variantName, figmaProperty: how, method: 'figma-mcp-derived' }, description };
+  }
+
+  const IL = '311:353', PW = '311:434', VA = '313:191';
+  const ilBase = 'Type=Default, Focus=False, Disabled=False';
+  const ilHelpFocus = 'Type=Help, Focus=True, Disabled=False';
+
+  // Inline label row sits inside the field; the bubble overlaps the top of the field.
+  const msgNode = mcpVariant(IL, ilHelpFocus).layers['.>Message'];
+  const msgY = Number(msgNode.abs.split(',')[1]);
+  const msgH = Number(msgNode.wh.split('x')[1]);
+  input.inline = {
+    'label-font-size': figMcp(IL, ilBase, 'Input>Wrapper>Label', 'fontSize', 'Inline label font size (no text style in Figma)'),
+    'label-line-height': figMcp(IL, ilBase, 'Input>Wrapper>Label', 'lineHeight', 'Inline label line height'),
+    'label-font-weight': figMcp(IL, ilBase, 'Input>Wrapper>Label', 'fontWeight', 'Inline label font weight'),
+    'label-color': figMcp(IL, ilBase, 'Input>Wrapper>Label', 'fill', 'Inline label colour'),
+    'label-gap': figMcp(IL, ilBase, 'Input>Wrapper', 'itemSpacing', 'Gap between prefix, inline label and value'),
+    'message-inset': figMcp(IL, ilHelpFocus, 'Message', 'x', 'Bubble inset from the left and right edges'),
+    'message-overlap': figMcpDerived(IL, ilHelpFocus, 'dimension', msgY + msgH, `Message y (${msgY}) + height (${msgH})`, 'How far the bubble (incl. arrow) reaches down over the top of the field')
+  };
+
+  const pwBase = 'Type=Default, Focus=False, Disabled=False';
+  input.password = {
+    'toggle-size': figMcp(PW, pwBase, 'Input>Suffix', 'width', 'Show / hide password button size (Figma icon "Visibility")'),
+    'toggle-color': figMcp(PW, pwBase, 'Input>Suffix>Glyph', 'fill', 'Show / hide password icon colour'),
+    'toggle-focus-ring-color': decision('color', '{primitive.color.blue.normal}', 'Keyboard focus ring of the show / hide button; Figma has no focus design for it.'),
+    'toggle-focus-ring-width': decision('dimension', '{semantic.focus.ring-width}', 'Focus ring width of the show / hide button (reuses the semantic ring width).'),
+    'strength-gap': figMcp(PW, pwBase, '', 'itemSpacing', 'Gap between the field and the strength meter')
+  };
+
+  const level = (name, l) => {
+    const v = mcpVariant(VA, `Level=${l}`);
+    const bar = Number(v.layers['.>Bar'].wh.split('x')[0]), fill = Number(v.layers['.>Bar>Fill'].wh.split('x')[0]);
+    return {
+      color: figMcp(VA, `Level=${l}`, 'Bar>Fill', 'fill', `${l}: bar fill and text colour`),
+      'fill-width': figMcpDerived(VA, `Level=${l}`, 'string', `${round((fill / bar) * 100)}%`, `Fill width ${fill} / bar width ${bar}`, `${l}: share of the bar that is filled`)
+    };
+  };
+  input.strength = {
+    gap: figMcp(VA, 'Level=Weak', '', 'itemSpacing', 'Gap between the bar and the level text'),
+    'track-height': figMcp(VA, 'Level=Weak', 'Bar', 'height', 'Bar height'),
+    'track-color': figMcp(VA, 'Level=Weak', 'Bar', 'fill', 'Empty part of the bar'),
+    'track-radius': figMcp(VA, 'Level=Weak', 'Bar', 'radius', 'Bar corner radius'),
+    'font-size': figMcp(VA, 'Level=Weak', 'Label', 'fontSize', 'Level text size'),
+    'line-height': figMcp(VA, 'Level=Weak', 'Label', 'lineHeight', 'Level text line height'),
+    'font-weight': figMcp(VA, 'Level=Weak', 'Label', 'fontWeight', 'Level text weight'),
+    weak: level('weak', 'Weak'),
+    medium: level('medium', 'Medium'),
+    strong: level('strong', 'Strong')
+  };
+
+  // The Inline and Password fields must use the same field values as InputField; warn if not.
+  for (const [set, name, layer] of [[IL, ilBase, 'Input'], [PW, pwBase, 'Input']]) {
+    const n = mcpVariant(set, name).layers['.>' + layer];
+    const same = /p12\/12\/12\/12 g8/.test(n.al) && n.r === 8 && n.wh.endsWith('x44');
+    if (!same) console.warn(`warning: ${name} field in ${set} differs from InputField (${n.al}, r${n.r}, ${n.wh})`);
+  }
+}
 
 doc.component = { button, input, checkbox };
 

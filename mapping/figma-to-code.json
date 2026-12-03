@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.3.0",
   "figmaFileKey": "zMlVb3IiVFD4fzfCtyHxqu",
   "inspectedAt": "2026-12-02",
   "entries": [
@@ -30,7 +30,9 @@
       "figmaName": "InputField",
       "figmaComponentSetId": "311:260",
       "figmaPageId": "311:224",
-      "relatedSets": { "_Text": "313:183" },
+      "relatedSets": {
+        "_Text": "313:183"
+      },
       "family": "InputField",
       "parent": null,
       "classification": "standalone component set; InputField Inline (311:353) and Password (311:434) are future variants or separate families — UNVERIFIED",
@@ -54,7 +56,9 @@
       "figmaName": "Checkbox",
       "figmaComponentSetId": "9:3221",
       "figmaPageId": "9:3212",
-      "relatedComponents": { "Checkbox with text": "1:2969" },
+      "relatedComponents": {
+        "Checkbox with text": "1:2969"
+      },
       "family": "Checkbox",
       "parent": null,
       "classification": "standalone component set",
@@ -71,6 +75,52 @@
         "State=Disabled": "disabled",
         "Label#1:2": "label",
         "Description#1:3 + Show description#1:1": "description"
+      }
+    },
+    {
+      "figmaName": "InputField Inline",
+      "figmaComponentSetId": "311:353",
+      "figmaPageId": "311:224",
+      "figmaFileKeyRead": "6VT58yNhJHJmo4ldywUj79",
+      "family": "InputField",
+      "parent": "InputField",
+      "classification": "variant of InputField (same field, tokens and behaviour; label position differs) — implemented as an Input option",
+      "reactComponent": "Input (labelPosition=\"inline\")",
+      "targetPath": "src/components/Input/Input.tsx",
+      "stylePath": "src/components/Input/Input.css",
+      "storyPath": "apps/storybook/stories/Input.stories.tsx",
+      "tokenPrefix": "--orbit-input-inline-",
+      "propertyMap": {
+        "Type": "derived from help / error",
+        "Focus": "CSS :focus-within",
+        "Disabled": "disabled",
+        "Label#6919:41 + ↳ Text#6919:48": "label",
+        "Prefix#6918:14": "prefix (Type=Default only)",
+        "Suffix#6918:22": "suffix"
+      }
+    },
+    {
+      "figmaName": "InputField Password",
+      "figmaComponentSetId": "311:434",
+      "figmaPageId": "311:224",
+      "figmaFileKeyRead": "6VT58yNhJHJmo4ldywUj79",
+      "relatedSets": {
+        "_Validation": "313:191"
+      },
+      "family": "InputField",
+      "parent": "InputField",
+      "classification": "built on Input (composition) — adds show / hide and strength meter",
+      "reactComponent": "InputPassword",
+      "targetPath": "src/components/InputPassword/InputPassword.tsx",
+      "stylePath": "src/components/InputPassword/InputPassword.css",
+      "storyPath": "apps/storybook/stories/InputPassword.stories.tsx",
+      "tokenPrefix": "--orbit-input-password-, --orbit-input-strength-",
+      "propertyMap": {
+        "Type": "derived from help / error",
+        "Focus": "CSS :focus-within",
+        "Disabled": "disabled",
+        "Suffix#6926:10 (Visibility)": "show / hide button (endAction)",
+        "_Validation Level": "strength"
       }
     }
   ]

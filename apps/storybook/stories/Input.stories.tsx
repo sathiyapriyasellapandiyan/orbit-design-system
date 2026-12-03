@@ -138,3 +138,45 @@ export const AllStates: Story = {
     </div>
   )
 };
+
+/* ------------------------------------------------------------------------------------------
+ * InputField Inline (Figma 311:353): labelPosition="inline"
+ * ---------------------------------------------------------------------------------------- */
+
+export const Inline: Story = {
+  args: { labelPosition: 'inline', label: 'Label', placeholder: 'Text' },
+  parameters: { docs: { description: { story: 'Figma InputField Inline (`311:353`): the label sits inside the field, before the value (16/20 Medium, Ink Normal), 12px from it.' } } }
+};
+
+/** All 9 Figma InputField Inline variants side by side (focus via storybook-addon-pseudo-states). */
+export const InlineAllStates: Story = {
+  parameters: {
+    gridLayout: true,
+    pseudo: { focusWithin: ['.demo-state-focus', '.demo-state-focus .orbit-input__field'] },
+    docs: { description: { story: 'Figma InputField Inline: Type (columns) × Focus / Disabled (rows). The bubble overlaps the top of the field and points at the inline label, as in Figma.' } }
+  },
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: `110px repeat(3, ${FIGMA_WIDTH}px)`, columnGap: 24, rowGap: 56, alignItems: 'center' }}>
+      <span />
+      {TYPES.map(t => (
+        <span key={t.key} style={gridLabel}>{t.label}</span>
+      ))}
+      {ROWS.map(row => (
+        <div key={row.key} style={{ display: 'contents' }}>
+          <span style={gridLabel}>{row.label}</span>
+          {TYPES.map(t => (
+            <Input
+              key={t.key}
+              labelPosition="inline"
+              label="Label"
+              {...t.props}
+              disabled={row.key === 'disabled'}
+              {...(row.key === 'disabled' ? { placeholder: 'Text' } : { defaultValue: 'Text' })}
+              className={row.key === 'focus' ? 'demo-state-focus' : undefined}
+            />
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+};

@@ -87,6 +87,8 @@ A text field with an optional label, help or error message, and prefix / suffix.
 | `suffix` | `ReactNode` | — | Suffix + ↳ Suffix instance (decorative) |
 | `disabled` | `boolean` | `false` | Disabled |
 | `closeLabel` | `string` | `'Close message'` | — (accessible name of the Help bubble's close button) |
+| `labelPosition` | `'top' \| 'inline'` | `'top'` | `'inline'` = Figma InputField Inline (`311:353`) |
+| `endAction` | `ReactNode` | — | — (interactive control at the end of the field) |
 | `placeholder`, `value`, `defaultValue`, `onChange`, `type`, `name`, … | native `<input>` attributes | | |
 
 ### States
@@ -112,10 +114,68 @@ A text field with an optional label, help or error message, and prefix / suffix.
 <Input label="Booking reference" disabled defaultValue="ABC123" />
 ```
 
+### Inline label (Figma InputField Inline `311:353`)
+
+`labelPosition="inline"` puts the label **inside the field**, before the value:
+
+| | Inline |
+|---|---|
+| Label | 16/20 Medium, Ink Normal `#4F5E71`, one line with "…" |
+| Label → value gap | 12px |
+| Field | same as Input (44px, padding 12, radius 8, same borders) |
+| Help / Error | icon before the label; the bubble is inset 8px and overlaps the top 12px of the field, pointing at the label |
+| Prefix | only with Type=Default, as in Figma (not shown together with `help` / `error`) |
+
+```tsx
+<Input labelPosition="inline" label="From" placeholder="City or airport" />
+<Input labelPosition="inline" label="Promo code" error="Code expired" />
+```
+
+### End action
+`endAction` puts an **interactive** control at the end of the field (for example InputPassword's show / hide button). Unlike `suffix`, it isn't hidden from screen readers.
+
 ### Accessibility
 - The label is a real `<label for>`.
 - The message is linked with `aria-describedby`; errors set `aria-invalid`.
 - Without a visible label, pass `aria-label`.
+
+---
+
+## InputPassword
+
+A password field with a show / hide button and an optional strength meter. Figma: **InputField Password** set `311:434` and **_Validation** `313:191`. Built on **Input**, so label, field, help / error bubble and accessibility are the same.
+
+```tsx
+import { InputPassword } from '@orbit-ds/react';
+```
+
+### Props
+All Input props except `type`, `suffix`, `endAction` and `labelPosition`, plus:
+
+| Prop | Type | Default | Figma |
+|---|---|---|---|
+| `strength` | `'weak' \| 'medium' \| 'strong'` | — (meter hidden) | _Validation Level |
+| `strengthLabels` | `{ weak?, medium?, strong? }` | "Weak", "Medium", "Strong" | Label text |
+| `showPasswordLabel` / `hidePasswordLabel` | `string` | "Show password" / "Hide password" | — (button name) |
+| `defaultVisible` | `boolean` | `false` | — |
+
+### Look (from Figma)
+| Part | Value |
+|---|---|
+| Show / hide button | 20px "Visibility" eye, Ink Dark, at the end of the field |
+| Strength meter | 4px below the field; bar (Cloud Normal track, fully rounded) and level text share the row, 16px apart; text 13/16 Medium, right-aligned |
+| Weak / Medium / Strong | 22% Red Normal · 53% Orange Normal `#B36200` · 100% Green Normal `#048724` |
+
+### Examples
+```tsx
+<InputPassword label="Password" autoComplete="current-password" />
+<InputPassword label="New password" help="At least 8 characters" strength="medium" autoComplete="new-password" />
+```
+
+### Behaviour and accessibility
+- The eye is a real button: click or Tab + Enter. It says "Show password" or "Hide password", and focus stays in the field after clicking.
+- **The app decides the strength level** (decision); the meter only appears when `strength` is given. The level text is linked to the field and announced when it changes.
+- Figma has no "visibility off" icon, so the same eye is used in both states (decision). The eye is a lookalike drawn to Figma's exact glyph bounds.
 
 ---
 

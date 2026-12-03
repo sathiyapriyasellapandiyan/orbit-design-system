@@ -2,7 +2,7 @@
 
 A small, carefully verified **React + TypeScript** component library and **design-token** package, built from the *Orbit Design System (Components) (Community)* Figma file.
 
-This is a **demo / learning project**. It contains three components: **Button**, **Input** and **Checkbox**. Every visual value was taken from the Figma file and checked against it in Storybook. Anything that couldn't be verified is labelled as such.
+This is a **demo / learning project**. It contains **Button**, **Input** (with an inline-label option), **InputPassword** and **Checkbox**. Every visual value was taken from the Figma file and checked against it in Storybook. Anything that couldn't be verified is labelled as such.
 
 ---
 
@@ -46,10 +46,10 @@ This is a **demo / learning project**. It contains three components: **Button**,
 ## Features
 
 - **3 components:** Button (6 types × 3 sizes, icon-only, left/right icons), Input (help / error message bubble, prefix / suffix, disabled), Checkbox (checked, indeterminate, error, disabled, label + description).
-- **198 design tokens:** 181 verified from Figma, in three tiers (primitive → semantic → component), with aliases that mirror Figma's library variables.
+- **227 design tokens:** 208 verified from Figma, in three tiers (primitive → semantic → component), with aliases that mirror Figma's library variables.
 - **Token pipeline:** validation of naming, duplicates, aliases, alias cycles and status rules, plus generated CSS and TypeScript.
-- **Figma extraction scripts:** turn read-only Figma plugin exports into tokens (`pnpm tokens:apply`).
-- **59 automated tests:** rendering, every Figma option, mouse and keyboard interaction, disabled states, accessible names, axe accessibility scan, and token usage.
+- **Figma extraction scripts:** turn read-only Figma plugin exports and Figma MCP readings into tokens (`pnpm tokens:apply`).
+- **75 automated tests:** rendering, every Figma option, mouse and keyboard interaction, disabled states, accessible names, axe accessibility scan, and token usage.
 - **Project validation:** components may use only Orbit tokens; no hard-coded colours or sizes.
 - **Storybook:** every variant, size and state, with controls, usage examples, accessibility notes and a token-status banner.
 
@@ -116,6 +116,8 @@ Results from the last full run are in [docs/validation-and-testing.md](docs/vali
 |---|---|---|---|
 | **Button** | `Button` set `92:1340` (109 variants) | `variant`: primary · primarySubtle · secondary · critical · criticalSubtle · white; `size`: small · normal · large; hover / active; left / right / icon-only | [COMPONENTS.md#button](COMPONENTS.md#button) |
 | **Input** | `InputField` set `311:260` (9 variants) | label, `help` / `error` with icon and a message bubble shown on focus, prefix / suffix, disabled | [COMPONENTS.md#input](COMPONENTS.md#input) |
+| **Input, inline label** | `InputField Inline` set `311:353` (9 variants) | `labelPosition="inline"`: label inside the field | [COMPONENTS.md#inline-label-figma-inputfield-inline-311353](COMPONENTS.md#inline-label-figma-inputfield-inline-311353) |
+| **InputPassword** | `InputField Password` set `311:434` (9 variants) + `_Validation` `313:191` | show / hide button, optional Weak / Medium / Strong meter | [COMPONENTS.md#inputpassword](COMPONENTS.md#inputpassword) |
 | **Checkbox** | `Checkbox` set `9:3221` (12 variants) | checked, indeterminate, error, disabled, keyboard focus ring, label and description | [COMPONENTS.md#checkbox](COMPONENTS.md#checkbox) |
 
 ## Folder structure
@@ -133,7 +135,8 @@ orbit-design-system/
 │   ├── utils/                cx(), devWarning()
 │   └── components/
 │       ├── Button/           Button.tsx · Button.css · Button.test.tsx · index.ts
-│       ├── Input/            Input.tsx · Input.css · Input.test.tsx · index.ts
+│       ├── Input/            Input.tsx · Input.css · Input.test.tsx · index.ts  (incl. inline label)
+│       ├── InputPassword/    InputPassword.tsx · .css · .test.tsx · index.ts
 │       └── Checkbox/         Checkbox.tsx · Checkbox.css · Checkbox.test.tsx · index.ts
 │
 ├── tokens/                   @orbit-ds/tokens — separate, reusable package
@@ -183,7 +186,7 @@ Figma file ─▶ read-only export (plugin or Figma MCP) ─▶ pnpm tokens:appl
 ```
 
 1. **Export:** in a duplicate of the Figma file, select a component set and run the read-only *Design Data Exporter* plugin. The plugin isn't part of this repository; the Figma MCP server can be used instead when available.
-2. **Apply:** `pnpm tokens:apply <export files…>` maps each token to its exact Figma node, layer and property (`tokens/scripts/apply-figma-values.mjs`). Bound Figma variables become aliases.
+2. **Apply:** `pnpm tokens:apply <export files…> analysis/raw/figma-mcp-inputfield-variants-2026-12-04.json` maps each token to its exact Figma node, layer and property (`tokens/scripts/apply-figma-values.mjs`). Bound Figma variables become aliases.
 3. **Build:** `pnpm tokens:build`.
 4. **Check:** `pnpm check`, then compare in Storybook ([docs/figma-comparison-report.md](docs/figma-comparison-report.md) shows how).
 
@@ -194,8 +197,9 @@ Figma file ─▶ read-only export (plugin or Figma MCP) ─▶ pnpm tokens:appl
 | Button | ✅ Matches Figma for all types, sizes, states and icon layouts (measured) |
 | Input | ✅ Matches Figma for all 9 states, including the message bubble (measured) |
 | Checkbox | ✅ Box matches all 12 Figma states. ⏳ Label / description text not yet verified |
-| Tokens | 198 total: 181 verified · 5 decisions · 10 unverified · 2 not found |
-| Tests and checks | ✅ 59 tests, type check, token check, project validation, Storybook build |
+| Input inline / InputPassword | ✅ All 9 + 9 Figma variants match, strength meter levels match (measured) |
+| Tokens | 227 total: 208 verified · 7 decisions · 10 unverified · 2 not found |
+| Tests and checks | ✅ 75 tests, type check, token check, project validation, Storybook build |
 | Visual comparison | [docs/figma-comparison-report.md](docs/figma-comparison-report.md) |
 
 ## Known limitations and future improvements
@@ -207,7 +211,8 @@ Figma file ─▶ read-only export (plugin or Figma MCP) ─▶ pnpm tokens:appl
 - **Colour contrast (as designed in Figma):** white text on the Primary button is 4.02:1 (WCAG asks for 4.5:1). Input/Checkbox borders (1.72:1) and focus/error rings (≈1.1:1) are below 3:1. Kept as designed; flagged for the design owner.
 - **Not designed in Figma:** Button focus and disabled looks, Input/Checkbox hover. The Button focus ring is an implementation decision.
 - **Input height:** one Figma variant is 40px, the other eight are 44px; 44px is used everywhere.
-- **Figma exports are not in this repository.** To re-run `tokens:apply`, export the component sets again.
+- **Figma plugin exports are not in this repository** (the Inline / Password MCP reading is: `analysis/raw/figma-mcp-inputfield-variants-2026-12-04.json`). To re-run `tokens:apply` for Button, Input and Checkbox, export those sets again.
+- **InputPassword:** Figma has no "visibility off" icon and no rule for strength; the eye stays the same and the app supplies the level.
 - **Not published:** the packages are private workspace packages; there's no npm release or CI pipeline yet.
 
 **Future improvements**

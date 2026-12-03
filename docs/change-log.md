@@ -1,5 +1,18 @@
 # Change log
 
+## 0.3.0 — 2026-12-04 · Input inline label and InputPassword
+
+### Added
+- **Input `labelPosition="inline"`** (Figma InputField Inline `311:353`): label inside the field (16/20 Medium, Ink Normal), 12px before the value; help / error icon; the bubble is inset 8px and overlaps the field's top 12px; no prefix with help / error, as in Figma.
+- **Input `endAction`:** interactive control at the end of the field.
+- **InputPassword** (Figma InputField Password `311:434` + _Validation `313:191`): built on Input; show / hide button (Figma "Visibility", 20px, Ink Dark); optional strength meter (Weak 22% Red, Medium 53% Orange, Strong 100% Green).
+- **Tokens from the Figma MCP:** saved reading `analysis/raw/figma-mcp-inputfield-variants-2026-12-04.json`; `tokens:apply` reads it. New library primitives Ink Normal, Orange Normal, Green Normal, Radius Full; 29 new tokens (27 verified, 2 decisions). Total 227 (208 verified).
+- Stories: Inline, InlineAllStates, InputPassword (Default, WithStrength, StrengthLevels, Visible, LiveStrengthExample, AllStates). 16 new tests (75 total).
+
+### Verified (measured in Storybook against the Figma reading)
+- Inline: 9/9 variants match (44px, label inside, gaps, icons, borders, bubble position and close button).
+- Password: 9/9 variants match (343 × 88, eye 20px at 12px from the edge, meter position and size); strength levels match; eye glyph bounds match; no accessibility issues in 5 new stories.
+
 ## 0.2.4 — 2026-12-03 · Checkbox visual accuracy
 
 ### Fixed (measured in Storybook against the Figma export)

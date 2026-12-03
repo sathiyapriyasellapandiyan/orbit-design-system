@@ -29,6 +29,13 @@ Everything here is an **implementation choice** (not a Figma fact) or a question
 | D21 | Figma colour contrast kept as designed | Owner decision (2026-12-02); flagged as a known limitation |
 | D22 | Checkbox label / description stay unverified until "Checkbox with text" is exported | Owner decision (2026-12-02) |
 
+| D23 | Inline label is an option on Input (`labelPosition="inline"`), not a separate component | Same behaviour and field; avoids duplicated code (owner approved 2026-12-04) |
+| D24 | InputPassword shows the strength meter only when `strength` is passed; the app decides the level | Figma always shows "Medium"; a meter without a real level would mislead (owner approved) |
+| D25 | Password show / hide keeps the same eye icon; the button is named "Show password" / "Hide password"; focus stays in the field | Figma has no "visibility off" icon or behaviour (owner approved) |
+| D26 | Inline: no prefix together with help / error | Figma's Inline Help / Error variants have no Prefix layer (owner approved) |
+| D27 | Token values for Inline / Password come from a saved Figma MCP reading (`analysis/raw/figma-mcp-inputfield-variants-2026-12-04.json`) read by `tokens:apply` | Verified Figma data without a plugin export (owner approved) |
+| D28 | Password show / hide button focus ring: Blue Normal, 2px (decision tokens) | Figma has no focus design for it |
+
 ## Open questions for the design owner
 
 1. **Checkbox label / description styles:** export "Checkbox with text" (`1:2969`) to verify the last tokens.

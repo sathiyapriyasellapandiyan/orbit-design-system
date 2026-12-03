@@ -35,6 +35,7 @@ export const orbitTokenNames = [
   "primitive.color.cloud.dark",
   "primitive.color.ink.dark",
   "primitive.color.ink.light",
+  "primitive.color.ink.normal",
   "primitive.color.red.normal",
   "primitive.color.red.normal-hover",
   "primitive.color.red.normal-active",
@@ -46,10 +47,13 @@ export const orbitTokenNames = [
   "primitive.color.red.dark-active",
   "primitive.color.blue.normal",
   "primitive.color.blue.light",
+  "primitive.color.orange.normal",
+  "primitive.color.green.normal",
   "primitive.radius.150",
   "primitive.radius.200",
   "primitive.radius.300",
   "primitive.radius.400",
+  "primitive.radius.full",
   "primitive.space.100",
   "primitive.space.200",
   "primitive.space.300",
@@ -188,6 +192,31 @@ export const orbitTokenNames = [
   "component.input.message.arrow-width",
   "component.input.message.arrow-height",
   "component.input.message.arrow-inset",
+  "component.input.inline.label-font-size",
+  "component.input.inline.label-line-height",
+  "component.input.inline.label-font-weight",
+  "component.input.inline.label-color",
+  "component.input.inline.label-gap",
+  "component.input.inline.message-inset",
+  "component.input.inline.message-overlap",
+  "component.input.password.toggle-size",
+  "component.input.password.toggle-color",
+  "component.input.password.toggle-focus-ring-color",
+  "component.input.password.toggle-focus-ring-width",
+  "component.input.password.strength-gap",
+  "component.input.strength.gap",
+  "component.input.strength.track-height",
+  "component.input.strength.track-color",
+  "component.input.strength.track-radius",
+  "component.input.strength.font-size",
+  "component.input.strength.line-height",
+  "component.input.strength.font-weight",
+  "component.input.strength.weak.color",
+  "component.input.strength.weak.fill-width",
+  "component.input.strength.medium.color",
+  "component.input.strength.medium.fill-width",
+  "component.input.strength.strong.color",
+  "component.input.strength.strong.fill-width",
   "component.checkbox.control-size",
   "component.checkbox.gap",
   "component.checkbox.text-gap",
@@ -383,6 +412,15 @@ export const orbitTokenList: readonly OrbitToken[] = [
     "figmaNodeId": "I311:333;313:190"
   },
   {
+    "name": "primitive.color.ink.normal",
+    "cssVar": "--orbit-color-ink-normal",
+    "tier": "primitive",
+    "type": "color",
+    "value": "#4F5E71",
+    "status": "verified",
+    "figmaNodeId": "311:354"
+  },
+  {
     "name": "primitive.color.red.normal",
     "cssVar": "--orbit-color-red-normal",
     "tier": "primitive",
@@ -482,6 +520,24 @@ export const orbitTokenList: readonly OrbitToken[] = [
     "figmaNodeId": "9:3253"
   },
   {
+    "name": "primitive.color.orange.normal",
+    "cssVar": "--orbit-color-orange-normal",
+    "tier": "primitive",
+    "type": "color",
+    "value": "#B36200",
+    "status": "verified",
+    "figmaNodeId": "311:435"
+  },
+  {
+    "name": "primitive.color.green.normal",
+    "cssVar": "--orbit-color-green-normal",
+    "tier": "primitive",
+    "type": "color",
+    "value": "#048724",
+    "status": "verified",
+    "figmaNodeId": "313:200"
+  },
+  {
     "name": "primitive.radius.150",
     "cssVar": "--orbit-radius-150",
     "tier": "primitive",
@@ -516,6 +572,15 @@ export const orbitTokenList: readonly OrbitToken[] = [
     "value": 16,
     "status": "verified",
     "figmaNodeId": "92:1340"
+  },
+  {
+    "name": "primitive.radius.full",
+    "cssVar": "--orbit-radius-full",
+    "tier": "primitive",
+    "type": "dimension",
+    "value": 100,
+    "status": "verified",
+    "figmaNodeId": "311:435"
   },
   {
     "name": "primitive.space.100",
@@ -1760,6 +1825,231 @@ export const orbitTokenList: readonly OrbitToken[] = [
     "figmaNodeId": "311:305"
   },
   {
+    "name": "component.input.inline.label-font-size",
+    "cssVar": "--orbit-input-inline-label-font-size",
+    "tier": "component",
+    "type": "dimension",
+    "value": 16,
+    "status": "verified",
+    "figmaNodeId": "311:354"
+  },
+  {
+    "name": "component.input.inline.label-line-height",
+    "cssVar": "--orbit-input-inline-label-line-height",
+    "tier": "component",
+    "type": "dimension",
+    "value": 20,
+    "status": "verified",
+    "figmaNodeId": "311:354"
+  },
+  {
+    "name": "component.input.inline.label-font-weight",
+    "cssVar": "--orbit-input-inline-label-font-weight",
+    "tier": "component",
+    "type": "fontWeight",
+    "value": 500,
+    "status": "verified",
+    "figmaNodeId": "311:354"
+  },
+  {
+    "name": "component.input.inline.label-color",
+    "cssVar": "--orbit-input-inline-label-color",
+    "tier": "component",
+    "type": "color",
+    "value": "{primitive.color.ink.normal}",
+    "status": "verified",
+    "figmaNodeId": "311:354"
+  },
+  {
+    "name": "component.input.inline.label-gap",
+    "cssVar": "--orbit-input-inline-label-gap",
+    "tier": "component",
+    "type": "dimension",
+    "value": "{primitive.space.300}",
+    "status": "verified",
+    "figmaNodeId": "311:354"
+  },
+  {
+    "name": "component.input.inline.message-inset",
+    "cssVar": "--orbit-input-inline-message-inset",
+    "tier": "component",
+    "type": "dimension",
+    "value": 8,
+    "status": "verified",
+    "figmaNodeId": "311:383"
+  },
+  {
+    "name": "component.input.inline.message-overlap",
+    "cssVar": "--orbit-input-inline-message-overlap",
+    "tier": "component",
+    "type": "dimension",
+    "value": 12,
+    "status": "verified",
+    "figmaNodeId": "311:383"
+  },
+  {
+    "name": "component.input.password.toggle-size",
+    "cssVar": "--orbit-input-password-toggle-size",
+    "tier": "component",
+    "type": "dimension",
+    "value": 20,
+    "status": "verified",
+    "figmaNodeId": "311:435"
+  },
+  {
+    "name": "component.input.password.toggle-color",
+    "cssVar": "--orbit-input-password-toggle-color",
+    "tier": "component",
+    "type": "color",
+    "value": "{primitive.color.ink.dark}",
+    "status": "verified",
+    "figmaNodeId": "311:435"
+  },
+  {
+    "name": "component.input.password.toggle-focus-ring-color",
+    "cssVar": "--orbit-input-password-toggle-focus-ring-color",
+    "tier": "component",
+    "type": "color",
+    "value": "{primitive.color.blue.normal}",
+    "status": "decision",
+    "figmaNodeId": null
+  },
+  {
+    "name": "component.input.password.toggle-focus-ring-width",
+    "cssVar": "--orbit-input-password-toggle-focus-ring-width",
+    "tier": "component",
+    "type": "dimension",
+    "value": "{semantic.focus.ring-width}",
+    "status": "decision",
+    "figmaNodeId": null
+  },
+  {
+    "name": "component.input.password.strength-gap",
+    "cssVar": "--orbit-input-password-strength-gap",
+    "tier": "component",
+    "type": "dimension",
+    "value": "{primitive.space.100}",
+    "status": "verified",
+    "figmaNodeId": "311:435"
+  },
+  {
+    "name": "component.input.strength.gap",
+    "cssVar": "--orbit-input-strength-gap",
+    "tier": "component",
+    "type": "dimension",
+    "value": "{primitive.space.400}",
+    "status": "verified",
+    "figmaNodeId": "313:192"
+  },
+  {
+    "name": "component.input.strength.track-height",
+    "cssVar": "--orbit-input-strength-track-height",
+    "tier": "component",
+    "type": "dimension",
+    "value": 4,
+    "status": "verified",
+    "figmaNodeId": "313:192"
+  },
+  {
+    "name": "component.input.strength.track-color",
+    "cssVar": "--orbit-input-strength-track-color",
+    "tier": "component",
+    "type": "color",
+    "value": "{primitive.color.cloud.normal}",
+    "status": "verified",
+    "figmaNodeId": "313:192"
+  },
+  {
+    "name": "component.input.strength.track-radius",
+    "cssVar": "--orbit-input-strength-track-radius",
+    "tier": "component",
+    "type": "dimension",
+    "value": "{primitive.radius.full}",
+    "status": "verified",
+    "figmaNodeId": "313:192"
+  },
+  {
+    "name": "component.input.strength.font-size",
+    "cssVar": "--orbit-input-strength-font-size",
+    "tier": "component",
+    "type": "dimension",
+    "value": "{primitive.text.small-medium.font-size}",
+    "status": "verified",
+    "figmaNodeId": "313:192"
+  },
+  {
+    "name": "component.input.strength.line-height",
+    "cssVar": "--orbit-input-strength-line-height",
+    "tier": "component",
+    "type": "dimension",
+    "value": "{primitive.text.small-medium.line-height}",
+    "status": "verified",
+    "figmaNodeId": "313:192"
+  },
+  {
+    "name": "component.input.strength.font-weight",
+    "cssVar": "--orbit-input-strength-font-weight",
+    "tier": "component",
+    "type": "fontWeight",
+    "value": "{primitive.text.small-medium.font-weight}",
+    "status": "verified",
+    "figmaNodeId": "313:192"
+  },
+  {
+    "name": "component.input.strength.weak.color",
+    "cssVar": "--orbit-input-strength-weak-color",
+    "tier": "component",
+    "type": "color",
+    "value": "{primitive.color.red.normal}",
+    "status": "verified",
+    "figmaNodeId": "313:192"
+  },
+  {
+    "name": "component.input.strength.weak.fill-width",
+    "cssVar": "--orbit-input-strength-weak-fill-width",
+    "tier": "component",
+    "type": "string",
+    "value": "22.22%",
+    "status": "verified",
+    "figmaNodeId": "313:192"
+  },
+  {
+    "name": "component.input.strength.medium.color",
+    "cssVar": "--orbit-input-strength-medium-color",
+    "tier": "component",
+    "type": "color",
+    "value": "{primitive.color.orange.normal}",
+    "status": "verified",
+    "figmaNodeId": "313:196"
+  },
+  {
+    "name": "component.input.strength.medium.fill-width",
+    "cssVar": "--orbit-input-strength-medium-fill-width",
+    "tier": "component",
+    "type": "string",
+    "value": "52.78%",
+    "status": "verified",
+    "figmaNodeId": "313:196"
+  },
+  {
+    "name": "component.input.strength.strong.color",
+    "cssVar": "--orbit-input-strength-strong-color",
+    "tier": "component",
+    "type": "color",
+    "value": "{primitive.color.green.normal}",
+    "status": "verified",
+    "figmaNodeId": "313:200"
+  },
+  {
+    "name": "component.input.strength.strong.fill-width",
+    "cssVar": "--orbit-input-strength-strong-fill-width",
+    "tier": "component",
+    "type": "string",
+    "value": "100%",
+    "status": "verified",
+    "figmaNodeId": "313:200"
+  },
+  {
     "name": "component.checkbox.control-size",
     "cssVar": "--orbit-checkbox-control-size",
     "tier": "component",
@@ -2024,7 +2314,8 @@ export const tokenSource = {
   "exports": [
     "botton figma-export.json",
     "inputfield figma-export.json",
-    "check box figma-export.json"
+    "check box figma-export.json",
+    "figma-mcp-inputfield-variants-2026-12-04.json"
   ],
   "fileVersionId": null
 } as const;
