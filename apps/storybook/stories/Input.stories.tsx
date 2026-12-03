@@ -3,11 +3,18 @@ import { fn } from 'storybook/test';
 import { Input } from '../../../src';
 import { TokenStatus } from './TokenStatus';
 
-const DemoIcon = () => (
-  <svg viewBox="0 0 16 16" aria-hidden="true">
-    <circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" strokeWidth="2" />
+/*
+ * Figma's default Prefix / Suffix icon is "Placeholder": a rounded square inset 1.67 in a 20px box,
+ * radius 3, filled with the icon colour (#252A31) at 20 % opacity.
+ */
+const PlaceholderIcon = () => (
+  <svg viewBox="0 0 20 20" aria-hidden="true">
+    <rect x="1.667" y="1.667" width="16.667" height="16.667" rx="3" fill="currentColor" fillOpacity="0.2" />
   </svg>
 );
+
+/** Figma example width of the InputField variants. */
+const FIGMA_WIDTH = 343;
 
 const meta = {
   title: 'Components/Input',
@@ -21,7 +28,7 @@ const meta = {
           '',
           '**Figma → React:** Type=Help → `help`, Type=Error → `error` (error wins if both are set), Label → `label`, Prefix/Suffix → `prefix`/`suffix`, Disabled → `disabled`, Focus → real focus.',
           '',
-          '**As in Figma:** Help / Error add an icon before the label, and the message appears as a bubble **above the field only while it is focused** (variants `311:296`, `311:312`). The bubble close button (or Escape) hides it until focus leaves and returns.',
+          '**As in Figma:** Help / Error add an icon before the label, and the message appears as a bubble **above the field only while it is focused** (variants `311:296`, `311:312`). Only the Help bubble has a close button; Escape hides either bubble until focus leaves and returns. Long labels stay on one line with "…". The **All States** story shows all 9 Figma variants side by side.',
           '',
           '**Accessibility:** the label is a real `<label for>`; the message is always linked with `aria-describedby`, so screen readers announce it even when the bubble is hidden; errors set `aria-invalid`; without a visible label pass `aria-label`.',
           '',
@@ -31,8 +38,8 @@ const meta = {
     }
   },
   decorators: [
-    Story => (
-      <div style={{ maxWidth: 360 }}>
+    (Story, context) => (
+      <div style={{ maxWidth: context.parameters.gridLayout ? 'none' : FIGMA_WIDTH }}>
         <TokenStatus prefix="component.input" />
         {/* room above the field for the message bubble */}
         <div style={{ paddingTop: 48 }}>
@@ -69,21 +76,65 @@ export const ErrorFocused: Story = {
 
 export const Disabled: Story = { args: { disabled: true, defaultValue: 'Cannot edit' } };
 
-export const WithPrefixAndSuffix: Story = { args: { prefix: <DemoIcon />, suffix: <DemoIcon /> } };
+export const WithPrefixAndSuffix: Story = {
+  args: { prefix: <PlaceholderIcon />, suffix: <PlaceholderIcon /> },
+  parameters: { docs: { description: { story: 'Figma Prefix / Suffix with their default "Placeholder" icon (20px, icon colour #252A31).' } } }
+};
+
+export const LongLabel: Story = {
+  args: { label: 'A very long label that does not fit on one line inside the field width', help: 'Help message' },
+  parameters: { docs: { description: { story: 'Figma truncates the label to one line with "…" (text truncation: ending).' } } }
+};
 
 export const WithoutVisibleLabel: Story = {
   args: { label: undefined, 'aria-label': 'Search destinations', placeholder: 'Search' },
   parameters: { docs: { description: { story: 'Figma Label=false. A hidden accessible name is still required.' } } }
 };
 
+const gridLabel = { fontFamily: 'system-ui, sans-serif', fontSize: 12, color: '#555' } as const;
+const TYPES = [
+  { key: 'default', label: 'Type=Default', props: {} },
+  { key: 'help', label: 'Type=Help', props: { help: 'Help message' } },
+  { key: 'error', label: 'Type=Error', props: { error: 'Error message' } }
+] as const;
+const ROWS = [
+  { key: 'none', label: 'Focus=False' },
+  { key: 'focus', label: 'Focus=True' },
+  { key: 'disabled', label: 'Disabled=True' }
+] as const;
+
+/**
+ * All 9 Figma InputField variants (Type × Focus / Disabled) side by side, like the Figma component set.
+ * Focus is shown without a mouse by storybook-addon-pseudo-states, which applies the real
+ * :focus-within styles (blue border, message bubble) to the marked fields.
+ */
 export const AllStates: Story = {
+  parameters: {
+    gridLayout: true,
+    pseudo: { focusWithin: ['.demo-state-focus', '.demo-state-focus .orbit-input__field'] },
+    docs: { description: { story: 'Figma Type (columns) × Focus / Disabled (rows). Values: "Text" as typed value; disabled variants show the placeholder, as in Figma.' } }
+  },
   render: () => (
-    <div style={{ display: 'grid', gap: 56 }}>
-      <Input label="Default" placeholder="Placeholder" />
-      <Input label="Help" help="Help message" />
-      <Input label="Error" error="Error message" />
-      <Input label="Disabled" disabled defaultValue="Value" />
-      <p style={{ margin: 0, fontFamily: 'system-ui', fontSize: 13 }}>Click or Tab into a field to see Figma Focus=True.</p>
+    <div style={{ display: 'grid', gridTemplateColumns: `110px repeat(3, ${FIGMA_WIDTH}px)`, columnGap: 24, rowGap: 72, alignItems: 'end' }}>
+      <span />
+      {TYPES.map(t => (
+        <span key={t.key} style={gridLabel}>{t.label}</span>
+      ))}
+      {ROWS.map(row => (
+        <div key={row.key} style={{ display: 'contents' }}>
+          <span style={{ ...gridLabel, alignSelf: 'center' }}>{row.label}</span>
+          {TYPES.map(t => (
+            <Input
+              key={t.key}
+              label="Label"
+              {...t.props}
+              disabled={row.key === 'disabled'}
+              {...(row.key === 'disabled' ? { placeholder: 'Text' } : { defaultValue: 'Text' })}
+              className={row.key === 'focus' ? 'demo-state-focus' : undefined}
+            />
+          ))}
+        </div>
+      ))}
     </div>
   )
 };

@@ -20,7 +20,7 @@ Everything here is an **implementation choice** (not a Figma fact) or a question
 | D12 | pnpm install scripts stay blocked (esbuild denied explicitly) | Supply-chain safety; esbuild works without its script |
 | D13 | Storybook telemetry disabled | Don't send project usage data |
 | D14 | Component categories in the catalog are inferred from page names | Only three pages were opened |
-| D15 | Input message bubble: the close button and Escape hide it until focus returns; it's always linked by `aria-describedby` | Figma shows a close icon but no behaviour; screen readers must get the message |
+| D15 | Input message bubble: the Help bubble's close button (Figma: Help only) and Escape hide it until focus returns; it's always linked by `aria-describedby` | Figma shows a close icon but no behaviour; screen readers must get the message |
 | D16 | Input height is 44px in every state | 8 of 9 Figma variants (owner confirmed 2026-12-02) |
 | D17 | Figma *inside* strokes are drawn as an inset shadow (Input) or inside a fixed-size box (Checkbox) | Keeps Figma's exact sizes |
 | D18 | A selected Checkbox uses its fill colour as the border | Same look as Figma; one box size in every state |
@@ -36,7 +36,7 @@ Everything here is an **implementation choice** (not a Figma fact) or a question
 3. **Button disabled and focus** aren't designed.
 4. **Contrast:** Primary text 4.02:1; Cloud Dark borders 1.72:1; Blue Light / Red Light rings ≈1.1:1.
 5. **Circular20 web licence.**
-6. **Prefix / suffix icon colour** isn't defined in Figma.
+6. ~~Prefix / suffix icon colour~~: resolved; read from the hidden Placeholder glyph (`#252A31`).
 7. **"Checkbox with text"** carries a description copied from Radio.
 8. **Hover** for Input and Checkbox isn't designed. Confirm it isn't needed.
 9. **Figma file version ID** for traceability (File → Show version history).

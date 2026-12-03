@@ -1629,9 +1629,9 @@ export const orbitTokenList: readonly OrbitToken[] = [
     "cssVar": "--orbit-input-field-icon-color",
     "tier": "component",
     "type": "color",
-    "value": null,
-    "status": "unverified",
-    "figmaNodeId": "311:269"
+    "value": "#252A31",
+    "status": "verified",
+    "figmaNodeId": "I311:275;121:125"
   },
   {
     "name": "component.input.message.background-help",

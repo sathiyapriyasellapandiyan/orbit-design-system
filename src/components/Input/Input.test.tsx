@@ -2,6 +2,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { Input } from './Input';
 import { seriousViolations } from '../../../tests/axe';
 import { orbitVarsUsedIn, tokenCssVars } from '../../../tests/cssTokens';
@@ -111,6 +113,30 @@ describe('Input', () => {
     await user.click(input);
     await user.keyboard('{Escape}');
     expect(bubble).toHaveAttribute('data-dismissed');
+  });
+
+  it('has a close button only in the Help bubble, as in Figma', async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<Input label="Name" error="Name is required" />);
+    // { hidden: true } also searches the bubble while it is hidden (it only shows on focus)
+    expect(screen.queryByRole('button', { name: 'Close message', hidden: true })).not.toBeInTheDocument();
+    // Escape still hides the error bubble
+    const input = screen.getByLabelText('Name');
+    const bubble = document.getElementById(input.getAttribute('aria-describedby')!)!;
+    await user.click(input);
+    await user.keyboard('{Escape}');
+    expect(bubble).toHaveAttribute('data-dismissed');
+    rerender(<Input label="Name" help="Help text" />);
+    expect(screen.getByRole('button', { name: 'Close message', hidden: true })).toBeInTheDocument();
+  });
+
+  it('keeps the label on one line with an ellipsis (Figma truncation: ending)', () => {
+    const css = readFileSync(resolve(__dirname, 'Input.css'), 'utf8');
+    const rule = css.match(/\.orbit-input__label \{([^}]*)\}/)?.[1] ?? '';
+    expect(rule).toMatch(/white-space: nowrap/);
+    expect(rule).toMatch(/text-overflow: ellipsis/);
+    expect(rule).toMatch(/overflow: hidden/);
+    expect(rule).toMatch(/min-width: 0/);
   });
 
   it('forwards refs to the native input', () => {

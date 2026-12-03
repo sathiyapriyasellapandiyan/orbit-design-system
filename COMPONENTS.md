@@ -86,7 +86,7 @@ A text field with an optional label, help or error message, and prefix / suffix.
 | `prefix` | `ReactNode` | — | Prefix + ↳ Prefix instance (decorative) |
 | `suffix` | `ReactNode` | — | Suffix + ↳ Suffix instance (decorative) |
 | `disabled` | `boolean` | `false` | Disabled |
-| `closeLabel` | `string` | `'Close message'` | — (accessible name of the bubble's close button) |
+| `closeLabel` | `string` | `'Close message'` | — (accessible name of the Help bubble's close button) |
 | `placeholder`, `value`, `defaultValue`, `onChange`, `type`, `name`, … | native `<input>` attributes | | |
 
 ### States
@@ -99,7 +99,7 @@ A text field with an optional label, help or error message, and prefix / suffix.
 | Focus | Blue border (red stays for errors). **The help / error message appears as a coloured bubble above the field** |
 | Disabled | Cloud Normal background, Cloud Dark border (red stays for errors), text in Ink Light |
 
-**Message bubble:** shown only while the field has focus. The close button (×) or **Escape** hides it until focus leaves the field and comes back. Screen readers always get the message through `aria-describedby`, even when the bubble is hidden.
+**Message bubble:** shown only while the field has focus. As in Figma, only the **Help** bubble has a close button (×); **Escape** hides either bubble until focus leaves the field and comes back. Screen readers always get the message through `aria-describedby`, even when the bubble is hidden.
 
 ### Examples
 

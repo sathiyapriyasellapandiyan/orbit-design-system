@@ -25,7 +25,7 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   prefix?: ReactNode;
   /** Figma "Suffix" (BOOLEAN) + "↳ Suffix instance". Decorative content after the value. */
   suffix?: ReactNode;
-  /** Accessible name of the bubble's close button. Default: "Close message". */
+  /** Accessible name of the Help bubble's close button (the Error bubble has none, as in Figma). Default: "Close message". */
   closeLabel?: string;
 }
 
@@ -38,22 +38,27 @@ function setRef<T>(ref: Ref<T> | undefined, value: T | null) {
   else if (ref && typeof ref === 'object') (ref as { current: T | null }).current = value;
 }
 
-/* DECISION: placeholder glyphs. Figma uses Orbit icons "Information Circle" and "Alert Circle". */
+/*
+ * DECISION: lookalike glyphs. Figma uses the Orbit icons "Information Circle", "Alert Circle" and
+ * "Close"; their vector paths were not exported. The outer bounds match the Figma glyphs exactly:
+ *  - Information / Alert Circle: 13.33 × 13.33 at 1.33, 1.33 in a 16px box (circle r 5.92 + 1.5 stroke).
+ *  - Close: 9.87 × 9.87 at 5.07, 5.07 in a 20px box (round-capped lines inset by half the 1.6 stroke).
+ */
 const InfoIcon = () => (
   <svg viewBox="0 0 16 16" width="1em" height="1em" focusable="false" aria-hidden="true">
-    <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-    <path d="M8 7.2v4M8 4.8v.4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    <circle cx="8" cy="8" r="5.917" fill="none" stroke="currentColor" strokeWidth="1.5" />
+    <path d="M8 7.3v3.6M8 5.1v.3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
   </svg>
 );
 const AlertIcon = () => (
   <svg viewBox="0 0 16 16" width="1em" height="1em" focusable="false" aria-hidden="true">
-    <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-    <path d="M8 4.6v4.2M8 11v.4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    <circle cx="8" cy="8" r="5.917" fill="none" stroke="currentColor" strokeWidth="1.5" />
+    <path d="M8 4.9v3.8M8 10.8v.3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
   </svg>
 );
 const CloseIcon = () => (
   <svg viewBox="0 0 20 20" width="1em" height="1em" focusable="false" aria-hidden="true">
-    <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    <path d="M5.87 5.87l8.26 8.26M14.13 5.87l-8.26 8.26" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
   </svg>
 );
 
@@ -118,19 +123,22 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
             >
               <div className="orbit-input__message-body">
                 <span className="orbit-input__message-text">{message}</span>
-                <button
-                  type="button"
-                  className="orbit-input__message-close"
-                  aria-label={closeLabel}
-                  tabIndex={-1}
-                  onMouseDown={e => e.preventDefault() /* keep focus in the field */}
-                  onClick={() => {
-                    setDismissed(true);
-                    inputRef.current?.focus();
-                  }}
-                >
-                  <CloseIcon />
-                </button>
+                {/* Figma: only the Help bubble (311:296) has a Close icon; the Error bubble (311:312) is text only. */}
+                {messageType === 'help' && (
+                  <button
+                    type="button"
+                    className="orbit-input__message-close"
+                    aria-label={closeLabel}
+                    tabIndex={-1}
+                    onMouseDown={e => e.preventDefault() /* keep focus in the field */}
+                    onClick={() => {
+                      setDismissed(true);
+                      inputRef.current?.focus();
+                    }}
+                  >
+                    <CloseIcon />
+                  </button>
+                )}
               </div>
               <span className="orbit-input__message-arrow" aria-hidden="true" />
             </div>

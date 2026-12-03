@@ -1,5 +1,21 @@
 # Change log
 
+## 0.2.3 — 2026-12-03 · Input visual accuracy
+
+### Fixed (each measured in Storybook against the Figma export)
+- **Long labels** now stay on one line with "…" (Figma text truncation: ending). They used to wrap onto 2 lines.
+- **Error bubble** has no close button, as in Figma (`311:312`); only the Help bubble (`311:296`) has one. Escape still hides either bubble.
+- **Prefix / suffix icon colour** is now a verified token, `#252A31`, read from Figma's hidden Placeholder glyph. It used to render black because the token was empty.
+- **Info, Alert and Close icons** redrawn to Figma's exact glyph bounds (13.33 in 16; 9.87 in 20). Shapes are still lookalikes.
+
+### Added
+- Input **"All States" story**: all 9 Figma variants (Type × Focus / Disabled) side by side at Figma's 343px width, with focus shown via `storybook-addon-pseudo-states`.
+- **LongLabel** story; prefix / suffix stories use Figma's "Placeholder" icon. Input stories are 343px wide, like Figma.
+
+### Verified
+- 9/9 variants match: border, background, 44px height, 343px width, bubble only on focus, close button on Help only. No accessibility issues in 5 Input stories.
+- Tokens: 181 verified (was 180), 10 unverified. Tests: 58 (2 new).
+
 ## 0.2.2 — 2026-12-03 · Button Storybook accuracy
 
 ### Added

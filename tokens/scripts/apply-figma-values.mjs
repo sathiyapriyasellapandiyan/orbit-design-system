@@ -304,7 +304,9 @@ const input = {
     'placeholder-color': fig(I.disabled, 'Input>Wrapper>Text>Text', 'fill', 'Placeholder colour (_Text Placeholder=True)'),
     'text-color-disabled': decision('color', '{primitive.color.ink.light}', 'Value text colour when disabled. Figma only shows the placeholder (Ink Light) in disabled variants; the project owner chose Ink Light for typed text too (2026-12-02).'),
     'icon-size': fig(I.help, 'Input>Wrapper>Prefix', 'width', 'Prefix / suffix icon size'),
-    'icon-color': pending('color', I.help, 'Prefix glyph fills', 'Prefix / suffix icon colour — the placeholder glyph has no colour in Figma')
+    // The Prefix / Suffix layers are hidden in every variant, but their default "Placeholder" glyph is
+    // filled #252A31 (not bound to a variable; the glyph layer itself is at 20 % opacity).
+    'icon-color': fig(I.help, 'Input>Wrapper>Prefix>Glyph', 'fill', 'Prefix / suffix icon colour (default Placeholder glyph fill)')
   },
   message: {
     'background-help': fig(I.helpFocus, 'Wrapper>Message>Container', 'fill', 'Help bubble background'),

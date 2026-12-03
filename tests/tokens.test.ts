@@ -63,7 +63,8 @@ describe('Orbit token registry', () => {
 
   it('rejects a verified token that aliases an unverified one', () => {
     const d = clone();
-    d.component.button.test = { $type: 'color', $value: '{component.input.field.icon-color}', status: 'verified', source: { figmaNodeId: '1:1' } };
+    // component.checkbox.gap is still unverified ("Checkbox with text" not exported)
+    d.component.button.test = { $type: 'dimension', $value: '{component.checkbox.gap}', status: 'verified', source: { figmaNodeId: '1:1' } };
     expect(validateTokens(d).errors.some((e: string) => e.includes('aliases unverified'))).toBe(true);
   });
 

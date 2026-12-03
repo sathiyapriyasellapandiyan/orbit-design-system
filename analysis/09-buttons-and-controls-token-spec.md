@@ -70,10 +70,10 @@ There are no border tokens: **NOT FOUND** (no strokes on any Button variant).
 | `prefix` / `suffix` | Prefix / Suffix + swaps |
 | `disabled` | Disabled=True |
 | `placeholder` | `_Text` Placeholder=True |
-| `closeLabel` | DECISION: accessible name of the bubble's close button |
+| `closeLabel` | DECISION: accessible name of the Help bubble's close button |
 
 ### Decisions specific to Input
-- The close button hides the bubble until focus leaves the component and comes back. Escape does the same for keyboard users. The close button isn't in the tab order (`tabIndex=-1`), so Tab still moves to the next field.
+- Only the Help bubble has a close button (Figma `311:296`; the Error bubble `311:312` has none). It hides the bubble until focus leaves the component and comes back. Escape does the same for keyboard users. The close button isn't in the tab order (`tabIndex=-1`), so Tab still moves to the next field.
 - The message stays linked with `aria-describedby` even while the bubble is hidden.
 - The field border is drawn as an inset shadow, so the field is 44px like Figma's inside stroke.
 - Height 44 for every state (Figma Default-unfocused is 40, see open questions).

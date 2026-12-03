@@ -74,8 +74,12 @@
 | Message bubble shown only when focused | Focus=True variants only | hidden unfocused, shown focused | **MATCH** |
 | Bubble: height, padding, radius, colours, text, gap, close, arrow, position | 36 · 8/12 · 8 · Blue/Red · White 15/20/450 · 8 · 20 · 8×4 inset 8 · flush above the label row, full width | identical | **MATCH** |
 | Disabled field with a typed value: text colour | not shown in Figma (disabled variants only show the placeholder, in Ink Light) | **Ink Light `#657890`**, measured | DECISION (owner chose Ink Light, 2026-12-02) |
-| Prefix / suffix icon colour | placeholder glyph has no colour | inherits | **NOT VERIFIED** |
-| Bubble close behaviour | icon only, no behaviour | closes until refocus; Escape too | DECISION |
+| Prefix / suffix icon colour | default Placeholder glyph `#252A31` (hidden layers, read 2026-12-03) | `#252A31` (verified token), measured | **MATCH** (fixed 2026-12-03) |
+| Long label | one line, "…" at the end (truncation: ending) | was 2 lines → now 1 line with "…", measured | **MATCH** (fixed 2026-12-03) |
+| Error bubble close icon | none: Error bubble is text only (text 319 in 343) | was shown → now none; text 319 in 343, measured | **MATCH** (fixed 2026-12-03) |
+| Info / Alert / Close icon size | 13.33 in 16 · 13.33 in 16 · 9.87 in 20 | was 14.5 / 14.5 / 11.6 → now 13.33 / 13.33 / 9.86, measured | **MATCH** in size (shapes are lookalikes: vectors not exported) |
+| Storybook state view | 9 variants side by side | "All States" grid, 343px wide, focus shown via pseudo-states; 9/9 measured | **MATCH** |
+| Bubble close behaviour | Help bubble: close icon, no behaviour defined | Help close button hides it until refocus; Escape hides either bubble | DECISION |
 | Accessibility | — | label, `aria-describedby`, `aria-invalid`, axe clean | **MATCH** |
 
 ## 3. Checkbox (`9:3221`)
