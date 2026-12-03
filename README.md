@@ -49,7 +49,7 @@ This is a **demo / learning project**. It contains three components: **Button**,
 - **198 design tokens:** 181 verified from Figma, in three tiers (primitive → semantic → component), with aliases that mirror Figma's library variables.
 - **Token pipeline:** validation of naming, duplicates, aliases, alias cycles and status rules, plus generated CSS and TypeScript.
 - **Figma extraction scripts:** turn read-only Figma plugin exports into tokens (`pnpm tokens:apply`).
-- **58 automated tests:** rendering, every Figma option, mouse and keyboard interaction, disabled states, accessible names, axe accessibility scan, and token usage.
+- **59 automated tests:** rendering, every Figma option, mouse and keyboard interaction, disabled states, accessible names, axe accessibility scan, and token usage.
 - **Project validation:** components may use only Orbit tokens; no hard-coded colours or sizes.
 - **Storybook:** every variant, size and state, with controls, usage examples, accessibility notes and a token-status banner.
 
@@ -195,7 +195,7 @@ Figma file ─▶ read-only export (plugin or Figma MCP) ─▶ pnpm tokens:appl
 | Input | ✅ Matches Figma for all 9 states, including the message bubble (measured) |
 | Checkbox | ✅ Box matches all 12 Figma states. ⏳ Label / description text not yet verified |
 | Tokens | 198 total: 181 verified · 5 decisions · 10 unverified · 2 not found |
-| Tests and checks | ✅ 58 tests, type check, token check, project validation, Storybook build |
+| Tests and checks | ✅ 59 tests, type check, token check, project validation, Storybook build |
 | Visual comparison | [docs/figma-comparison-report.md](docs/figma-comparison-report.md) |
 
 ## Known limitations and future improvements

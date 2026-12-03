@@ -12,7 +12,7 @@ It runs, in order:
 |---|---|---|
 | Token freshness | `pnpm tokens:check` | `tokens.json` is valid, and `tokens.css` / `tokens.ts` match it |
 | Type check | `pnpm typecheck` | Components, stories, tests and the tokens package compile under strict TypeScript |
-| Unit tests | `pnpm test` | Vitest + Testing Library + axe-core (58 tests) |
+| Unit tests | `pnpm test` | Vitest + Testing Library + axe-core (59 tests) |
 | Project rules | `pnpm validate` | Orbit-only namespace; CSS uses only defined tokens; no raw values; token registry rules |
 
 ## Test coverage
@@ -36,7 +36,7 @@ Token registry tests (`tests/tokens.test.ts`) check: validation passes, Orbit-on
 |---|---|
 | `tokens:check` | Passed: 198 tokens (181 verified, 5 decisions, 10 unverified, 2 not found), generated files up to date |
 | `typecheck` | Passed (root and tokens package) |
-| `test` | Passed: 4 files, 58 tests |
+| `test` | Passed: 4 files, 59 tests |
 | `validate` | Passed: 30 code files, 3 stylesheets, 157 token references |
 | Lockfile | In sync (`pnpm install --frozen-lockfile --offline`) |
 | Imports | 29 source files scanned: no broken relative imports, no undeclared packages, no unused dependencies |

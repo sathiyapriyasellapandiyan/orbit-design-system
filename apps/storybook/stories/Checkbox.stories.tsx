@@ -18,7 +18,9 @@ const meta = {
           '',
           '**Accessibility:** a real `<input type="checkbox">` (Space toggles it); indeterminate is announced as "mixed"; the description is linked with `aria-describedby`; errors set `aria-invalid`.',
           '',
-          'The check and dash glyphs are placeholders (DECISION) until the Figma icons are exported.'
+          'The minus glyph matches Figma exactly; the check glyph is a lookalike drawn to Figma\'s exact bounds (vector not exported). The **All States** story shows all 12 Figma variants (State × Selected) side by side.',
+          '',
+          '*Pending:* label and description text styles ("Checkbox with text" `1:2969` not exported yet), so text is unstyled and sits next to the box.'
         ].join('\n')
       }
     }
@@ -49,17 +51,45 @@ export const WithError: Story ={ args: { hasError: true } };
 
 export const Disabled: Story = { args: { disabled: true } };
 
+const gridLabel = { fontFamily: 'system-ui, sans-serif', fontSize: 12, color: '#555' } as const;
+const STATES = ['Default', 'Focus', 'Error', 'Disabled'] as const;
+const SELECTED = ['No', 'Yes', 'Indeterminate'] as const;
+
+/**
+ * All 12 Figma Checkbox variants (State × Selected), boxes only, laid out like the Figma component set.
+ * Focus is shown without a keyboard by storybook-addon-pseudo-states, which applies the real
+ * :focus-visible styles to the marked checkboxes.
+ */
 export const AllStates: Story = {
+  parameters: {
+    pseudo: { focusVisible: ['.demo-state-focus .orbit-checkbox__input'] },
+    docs: { description: { story: 'Figma State (rows) × Selected (columns) — all 12 variants of `9:3221`.' } }
+  },
   render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, max-content)', gap: 16 }}>
-      {(['Default', 'Error', 'Disabled'] as const).flatMap(state => [
-        <Checkbox key={state + 'no'} label={`${state} / No`} hasError={state === 'Error'} disabled={state === 'Disabled'} />,
-        <Checkbox key={state + 'yes'} label={`${state} / Yes`} defaultChecked hasError={state === 'Error'} disabled={state === 'Disabled'} />,
-        <Checkbox key={state + 'mixed'} label={`${state} / Indeterminate`} indeterminate hasError={state === 'Error'} disabled={state === 'Disabled'} />
-      ])}
+    <div style={{ display: 'grid', gridTemplateColumns: '90px repeat(3, 110px)', rowGap: 20, alignItems: 'center' }}>
+      <span />
+      {SELECTED.map(s => (
+        <span key={s} style={gridLabel}>Selected={s}</span>
+      ))}
+      {STATES.map(state => (
+        <div key={state} style={{ display: 'contents' }}>
+          <span style={gridLabel}>State={state}</span>
+          {SELECTED.map(sel => (
+            <div key={sel}>
+              <Checkbox
+                aria-label={`State ${state}, Selected ${sel}`}
+                defaultChecked={sel === 'Yes'}
+                indeterminate={sel === 'Indeterminate'}
+                hasError={state === 'Error'}
+                disabled={state === 'Disabled'}
+                className={state === 'Focus' ? 'demo-state-focus' : undefined}
+              />
+            </div>
+          ))}
+        </div>
+      ))}
     </div>
-  ),
-  parameters: { docs: { description: { story: 'Figma State × Selected (Focus: Tab to a checkbox).' } } }
+  )
 };
 
 export const SelectAllUsage: Story = {

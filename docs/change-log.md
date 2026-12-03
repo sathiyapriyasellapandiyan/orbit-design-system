@@ -1,5 +1,18 @@
 # Change log
 
+## 0.2.4 — 2026-12-03 · Checkbox visual accuracy
+
+### Fixed (measured in Storybook against the Figma export)
+- **Minus glyph** is now Figma's exact 8.26 × 1.2 bar at 3.87, 7.40 (was a 10 × 2 line).
+- **Check glyph** now fills Figma's exact bounds, 9.31 × 7.89 at 3.26, 4.06 (was 11 × 9). Its shape is a lookalike; the vector wasn't exported.
+
+### Added
+- Checkbox **"All States" story**: all 12 Figma variants (State × Selected), boxes only, like the Figma set, with the Focus row shown via `storybook-addon-pseudo-states`.
+
+### Verified
+- 12/12 variants match (fill, border, ring, icon colour, icon geometry). No accessibility issues in 7 Checkbox stories. Tests: 59 (1 new).
+- Still pending: label / description text styles ("Checkbox with text" `1:2969` not exported).
+
 ## 0.2.3 — 2026-12-03 · Input visual accuracy
 
 ### Fixed (each measured in Storybook against the Figma export)

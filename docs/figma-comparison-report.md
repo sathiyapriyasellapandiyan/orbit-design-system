@@ -93,7 +93,10 @@
 | Focus (real Tab): No · Yes | Blue border + 2px Blue Light ring (radius 8) | same | **MATCH** |
 | Error: No · Yes · Indeterminate | Red border + 2px Red Light ring (also over the blue fill) | same | **MATCH** |
 | Disabled: No · Yes · Indeterminate | Cloud Normal + Cloud Dark · Cloud Dark fill + Cloud Normal icon | same | **MATCH** |
-| Icon size | 16 | 16 | **MATCH** (glyph is a placeholder) |
+| Icon size | 16 | 16 | **MATCH** |
+| Check glyph | 9.31 × 7.89 at 3.26, 4.06 in the 16px box | was 11 × 9 → now 9.31 × 7.89 at 3.26, 4.06, measured | **MATCH** in size and position (shape is a lookalike: vector not exported) — fixed 2026-12-03 |
+| Minus glyph | bar 8.26 × 1.2 at 3.87, 7.40 | was 10 × 2 → now 8.26 × 1.20 at 3.87, 7.40, measured | **MATCH** — fixed 2026-12-03 |
+| Storybook state view | 12 variants (State × Selected), boxes only | "All States" grid, Focus row via pseudo-states; 12/12 measured | **MATCH** |
 | **Label and description text, box ↔ text gap** | in "Checkbox with text" (`1:2969`), **not exported** | unstyled: 16px black, **no gap** | **NOT VERIFIED** (kept pending as agreed) |
 | Disabled label colour | no disabled "with text" variant in Figma | unstyled | **NOT VERIFIED** |
 | Accessibility | — | native checkbox, mixed state, name and description, axe clean | **MATCH** |

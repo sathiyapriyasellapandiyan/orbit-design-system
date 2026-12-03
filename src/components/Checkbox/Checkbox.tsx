@@ -82,12 +82,17 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
           aria-labelledby={labelledBy}
         />
         <span className="orbit-checkbox__box" aria-hidden="true">
-          {/* DECISION: placeholder glyphs until the Figma check / dash icons are exported. */}
+          {/*
+            Glyphs in Figma's 16px icon box (placed at 4,4 in the 24px control):
+            - "Check": bounds 9.31 × 7.89 at 3.26, 4.06. The vector path was not exported, so this is a
+              lookalike: a round-capped 1.6 stroke whose outer edge fills exactly those bounds (DECISION).
+            - "Minus": a 8.26 × 1.2 bar at 3.87, 7.40, reproduced exactly.
+          */}
           <svg className="orbit-checkbox__check" viewBox="0 0 16 16" width="1em" height="1em" focusable="false">
-            <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M4.06 8.3 6.8 11.15 11.77 4.86" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <svg className="orbit-checkbox__dash" viewBox="0 0 16 16" width="1em" height="1em" focusable="false">
-            <path d="M4 8h8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <rect x="3.87" y="7.4" width="8.26" height="1.2" rx="0.6" fill="currentColor" />
           </svg>
         </span>
       </span>

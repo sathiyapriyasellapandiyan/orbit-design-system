@@ -80,6 +80,21 @@ describe('Checkbox', () => {
     expect(ref.current).toBe(screen.getByRole('checkbox'));
   });
 
+  it('draws the check and minus glyphs to the Figma icon geometry', () => {
+    const { container } = render(<Checkbox label="Glyphs" />);
+    // Minus: Figma bar 8.26 × 1.2 at 3.87, 7.40 in the 16px icon box
+    const bar = container.querySelector('.orbit-checkbox__dash rect')!;
+    expect([bar.getAttribute('x'), bar.getAttribute('y'), bar.getAttribute('width'), bar.getAttribute('height')]).toEqual(['3.87', '7.4', '8.26', '1.2']);
+    // Check: Figma bounds 9.31 × 7.89 at 3.26, 4.06 — path points inset by half the 1.6 stroke
+    const check = container.querySelector('.orbit-checkbox__check path')!;
+    const pts = check.getAttribute('d')!.replace('M', '').trim().split(/\s+/).map(Number);
+    const xs = pts.filter((_, i) => i % 2 === 0), ys = pts.filter((_, i) => i % 2 === 1), half = Number(check.getAttribute('stroke-width')) / 2;
+    expect(Math.min(...xs) - half).toBeCloseTo(3.26, 2);
+    expect(Math.max(...xs) + half).toBeCloseTo(12.57, 2);
+    expect(Math.min(...ys) - half).toBeCloseTo(4.06, 2);
+    expect(Math.max(...ys) + half).toBeCloseTo(11.95, 2);
+  });
+
   it('warns when there is no accessible name', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     render(<Checkbox />);

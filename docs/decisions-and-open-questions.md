@@ -13,7 +13,7 @@ Everything here is an **implementation choice** (not a Figma fact) or a question
 | D5 | Button supports the native `disabled` attribute, with no disabled styling | Figma has no disabled Button design |
 | D6 | Button focus ring: Blue Normal, 2px, offset 2 (DECISION tokens) | Figma has no Button focus design; Blue Light would be invisible on most types |
 | D7 | Input Type is derived from the `help` / `error` props; error wins | Figma Type is a single value; avoids conflicting props |
-| D8 | Placeholder SVGs for info, alert, close, check and minus icons | Orbit icon drawings weren't exported (sizes are verified) |
+| D8 | Lookalike SVGs for the info, alert, close and check icons, drawn to Figma's exact glyph bounds; the Checkbox minus is reproduced exactly (8.26 × 1.2 bar) | Orbit icon vector paths weren't exported (sizes and positions are verified) |
 | D9 | Icons are `ReactNode` props; no icon library bundled | Mirrors Figma instance swaps; keeps dependencies minimal |
 | D10 | `tokens.css` and `tokens.ts` are generated from `tokens.json` | The outputs can never disagree |
 | D11 | Storybook 10.6, Vite 7, TypeScript 5.9 (not the newest majors) | Stability; pnpm's release-age safety rule |
